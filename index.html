@@ -1336,9 +1336,12 @@ footer {
     </div>
 
     <div class="santo-nome-box">
-      <span>CONHEÇA SUA HISTÓRIA</span>
-      <h2 id="nomeSanto"></h2>
-    </div>
+  <span>CONHEÇA SUA HISTÓRIA</span>
+  <h2 id="nomeSanto"></h2>
+  <button id="favoritarSanto" class="favorite-button">
+    ♡ Favoritar
+  </button>
+</div>
 
     <div class="santo-card">
       <h3>História</h3>
@@ -2298,6 +2301,10 @@ async function carregarSantoDoDia() {
       });
 
     document.getElementById("nomeSanto").textContent = nome;
+    santoAtual = {
+  nome: nome,
+  imagem: ""
+};
 
     // Reflexão e oração sugeridas pelo Via Sancta
     document.getElementById("reflexaoSanto").textContent =
@@ -2590,6 +2597,7 @@ import {
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
+  let santoAtual = null;
 
   // SAIR DA CONTA
 const logoutButton = document.getElementById("logoutButton");
@@ -2741,6 +2749,42 @@ submitRegister.addEventListener("click", async () => {
 });
 
   console.log("Firebase conectado!");
+
+  // FAVORITAR SANTO DO DIA
+const botaoFavoritar = document.getElementById("favoritarSanto");
+
+botaoFavoritar.addEventListener("click", async () => {
+  const user = auth.currentUser;
+
+  if (!user) {
+    alert("Entre na sua conta para favoritar santos.");
+    return;
+  }
+
+  if (!santoAtual) {
+    alert("Nenhum santo está carregado.");
+    return;
+  }
+
+  try {
+    await addDoc(
+      collection(db, "users", user.uid, "favoritos"),
+      {
+        nome: santoAtual.nome,
+        imagem: santoAtual.imagem,
+        tipo: "santo",
+        criadoEm: new Date()
+      }
+    );
+
+    alert("Santo adicionado aos favoritos!");
+
+  } catch (error) {
+    console.error(error);
+    alert("Não foi possível favoritar. Tente novamente.");
+  }
+});
+
 </script>
 </body>
 </html>
