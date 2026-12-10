@@ -2575,6 +2575,7 @@ logoutButton.addEventListener("click", async () => {
 
  // RECONHECER USUÁRIO E ATUALIZAR MINHA CONTA
 onAuthStateChanged(auth, (user) => {
+  console.log("Usuário reconhecido:", user);
   const profileButton = document.getElementById("profileButton");
 
   const guestView = document.getElementById("guestAccountView");
