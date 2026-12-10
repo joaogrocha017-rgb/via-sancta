@@ -19,6 +19,17 @@
   --border: #303440;
 }
 
+[data-theme="light"] {
+  --bg: #f5f3ef;
+  --panel: #ffffff;
+  --panel2: #ebe8e1;
+  --text: #292721;
+  --muted: #77736b;
+  --accent: #8064a8;
+  --gold: #a78645;
+  --border: #dedad1;
+}
+
 * { box-sizing: border-box; }
 
 body {
@@ -29,6 +40,35 @@ body {
 }
 
 button, select { font: inherit; }
+/* BOTÕES DE TEMA */
+.tema-opcoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.tema-botao {
+  padding: 15px 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel2);
+  color: var(--text);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.tema-botao:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.tema-botao.ativo {
+  border: 2px solid var(--accent);
+  background: var(--panel);
+  color: var(--accent);
+  font-weight: 600;
+}
 
 .app {
   display: flex;
@@ -39,7 +79,7 @@ button, select { font: inherit; }
   width: 235px;
   padding: 28px 17px;
   border-right: 1px solid var(--border);
-  background: #15171d;
+  background: var(--panel);
   display: flex;
   flex-direction: column;
   gap: 25px;
@@ -374,7 +414,7 @@ footer {
 }
 
 .eyebrow {
-  color: #bca6e8;
+  color: var(--muted);
   font-size: 11px;
   letter-spacing: 3px;
   font-weight: bold;
@@ -1226,6 +1266,152 @@ footer {
   margin-top: 18px;
 }
 
+
+/* =================================
+   VIA SANCTA — AJUSTES DO TEMA CLARO
+================================= */
+
+/* TERÇO */
+[data-theme="light"] .terco-header p,
+[data-theme="light"] .liturgia-header p,
+[data-theme="light"] .santo-header p {
+  color: var(--muted);
+}
+
+[data-theme="light"] .terco-panel,
+[data-theme="light"] .liturgia-data,
+[data-theme="light"] .leitura-card,
+[data-theme="light"] .santo-data,
+[data-theme="light"] .santo-card {
+  background: var(--panel);
+  border-color: var(--border);
+}
+
+[data-theme="light"] .terco-panel label,
+[data-theme="light"] .liturgia-cor p,
+[data-theme="light"] .liturgia-aviso,
+[data-theme="light"] .leitura-conteudo,
+[data-theme="light"] .leitura-card summary p,
+[data-theme="light"] .santo-aviso,
+[data-theme="light"] .santo-card p {
+  color: var(--text);
+}
+
+[data-theme="light"] .terco-panel select,
+[data-theme="light"] .oracao-atual,
+[data-theme="light"] .liturgia-aviso {
+  background: var(--panel2);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+[data-theme="light"] .oracao-atual p {
+  color: var(--text);
+}
+
+[data-theme="light"] #progressoRosario,
+[data-theme="light"] #reiniciarTerco {
+  color: var(--muted);
+}
+
+[data-theme="light"] #voltarTerco {
+  background: var(--panel2);
+  color: var(--text);
+}
+
+[data-theme="light"] .leitura-card summary {
+  color: var(--text);
+}
+
+[data-theme="light"] .leitura-conteudo {
+  border-color: var(--border);
+}
+
+/* SANTO DO DIA */
+[data-theme="light"] .santo-nome-box h2 {
+  color: var(--text);
+}
+
+[data-theme="light"] .santo-imagem-box {
+  background: linear-gradient(145deg, #ffffff, #ebe8e1);
+  border-color: var(--border);
+}
+
+/* ORAÇÕES */
+[data-theme="light"] .prayer-category,
+[data-theme="light"] .saint-option {
+  background: var(--panel);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+[data-theme="light"] .prayer-category:hover,
+[data-theme="light"] .saint-option:hover {
+  background: var(--panel2);
+}
+
+[data-theme="light"] .saint-option.selected {
+  background: #e9e0f5;
+  color: #493568;
+  border-color: var(--accent);
+}
+
+/* INSPIRAÇÃO DO DIA */
+[data-theme="light"] .daily-inspiration {
+  background: linear-gradient(135deg, #eee7f6, #f5f3ef);
+  border-color: #d8c9eb;
+}
+
+[data-theme="light"] .daily-inspiration h2 {
+  color: #493568;
+}
+
+[data-theme="light"] .daily-inspiration p {
+  color: #8064a8;
+}
+
+/* FAVORITOS */
+[data-theme="light"] .favorite-saint-item,
+[data-theme="light"] .favorite-prayer-item {
+  background: var(--panel2);
+  border-color: var(--border);
+}
+
+[data-theme="light"] .favorite-prayer-content h3 {
+  color: #8064a8;
+}
+
+/* CALENDÁRIO DE SANTOS */
+[data-theme="light"] #historico-santos .santo-card {
+  background: var(--panel);
+  border-color: var(--border);
+}
+
+[data-theme="light"] #historico-santos input[type="date"] {
+  background: var(--panel2);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* CATEGORIAS DE ORAÇÕES — TEMA CLARO */
+[data-theme="light"] .prayer-category {
+  color: var(--text);
+}
+
+[data-theme="light"] .prayer-category:hover {
+  background: var(--panel2);
+  color: var(--text);
+}
+
+/* TÍTULOS DAS ORAÇÕES — TEMA CLARO */
+[data-theme="light"] .prayer-box strong {
+  color: #493568;
+}
+
+[data-theme="light"] .prayer-box p {
+  color: var(--text);
+}
+
 </style>
 </head>
 
@@ -2012,6 +2198,20 @@ footer {
       <p class="info-line">Sua escolha ficará salva neste navegador.</p>
     </div>
     <div class="card" style="margin-top:15px">
+  <h2>Aparência do aplicativo</h2>
+  <p>Escolha o tema que prefere utilizar.</p>
+
+  <div class="tema-opcoes">
+  <button class="tema-botao" id="temaEscuro" onclick="aplicarTema('dark')">
+    ☾ Tradicional
+  </button>
+
+  <button class="tema-botao" id="temaClaro" onclick="aplicarTema('light')">
+    ☀ Claro
+  </button>
+</div>
+</div>
+    <div class="card" style="margin-top:15px">
       <h2>Identidade visual</h2>
       <img src="imagens/logo.png" alt="Logo Via Sancta" class="app-logo">
       <p class="info-line">Via Sancta · Um caminho de fé.</p>
@@ -2284,6 +2484,29 @@ document.getElementById("today").textContent =
 showSaint();
 showDailyInspiration();
 updateDecade();
+
+// TEMA DO VIA SANCTA
+function aplicarTema(tema) {
+  if (tema === "light") {
+    document.documentElement.setAttribute("data-theme", "light");
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+  }
+
+  localStorage.setItem("temaViaSancta", tema);
+
+  document.getElementById("temaEscuro").classList.toggle(
+    "ativo", tema === "dark"
+  );
+
+  document.getElementById("temaClaro").classList.toggle(
+    "ativo", tema === "light"
+  );
+}
+
+const temaSalvo = localStorage.getItem("temaViaSancta") || "dark";
+aplicarTema(temaSalvo);
+
 </script>
 
 <script>
