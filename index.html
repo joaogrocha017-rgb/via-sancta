@@ -2521,15 +2521,15 @@ accountModal.addEventListener("click", (event) => {
 </script>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-  import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import {
-  createUserWithEmailAndPassword,
-  updateProfile
-} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import {
-  GoogleAuthProvider,
-  signInWithPopup
-} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    updateProfile,
+    GoogleAuthProvider,
+    signInWithPopup,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyD8_ZXCDVefZyq2uoRmZjL4dbgMqo0LwSI",
@@ -2542,6 +2542,22 @@ import {
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
+
+  // RECONHECER USUÁRIO LOGADO
+onAuthStateChanged(auth, (user) => {
+  const profileButton = document.getElementById("profileButton");
+
+  if (user) {
+    profileButton.textContent = user.displayName
+      ? user.displayName.charAt(0).toUpperCase()
+      : "✦";
+
+    profileButton.title = user.displayName || user.email;
+  } else {
+    profileButton.textContent = "✦";
+    profileButton.title = "Minha conta";
+  }
+});
   
   // LOGIN COM GOOGLE
 const googleLoginButton = document.getElementById("googleLoginButton");
