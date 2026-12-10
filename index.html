@@ -1519,7 +1519,7 @@ function showSaint() {
   const fallback = document.getElementById("saintEmojiFallback");
 
   if (saint.image) {
-    image.src = saint.image;
+    image.src = saint.image + "?v=2";
     image.alt = saint.name;
     image.hidden = false;
     fallback.hidden = true;
