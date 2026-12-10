@@ -956,6 +956,116 @@ footer {
   margin: 0;
 }
 
+.saint-home-image {
+  animation: saintFloat 3s ease-in-out infinite;
+}
+
+@keyframes saintFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+/* JANELA DE CONTA */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.account-modal {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  padding: 30px;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+}
+
+.account-logo {
+  color: var(--gold);
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.account-modal h2 {
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.account-modal p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.account-option {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--gold);
+  color: #17130b;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.account-option.secondary {
+  background: var(--panel2);
+  color: var(--text);
+  border: 1px solid var(--gold);
+}
+
+.guest-option {
+  margin-top: 18px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+/* CAMPOS DE LOGIN */
+.login-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin-top: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--gold);
+  background: var(--panel2);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+}
+
+.login-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.15);
+}
+
+.login-input::placeholder {
+  color: var(--muted);
+}
+
 </style>
 </head>
 
@@ -994,7 +1104,7 @@ footer {
 <main>
   <div class="topbar">
     <div class="date-label" id="today"></div>
-    <div class="profile-dot">✦</div>
+    <button class="profile-dot" id="profileButton" title="Minha conta">✦</button>
   </div>
 
   <!-- INÍCIO -->
@@ -1447,6 +1557,103 @@ footer {
 
   <footer>VIA SANCTA · UM CAMINHO DE FÉ</footer>
 </main>
+<!-- JANELA DE CONTA -->
+<div class="modal-overlay" id="accountModal">
+  <div class="account-modal">
+    <button class="modal-close" id="closeModal">×</button>
+
+    <div class="account-logo">✦</div>
+
+    <h2>Bem-vindo ao Via Sancta</h2>
+    <p>Entre na sua conta ou crie uma para guardar seus momentos de fé.</p>
+
+    <button class="account-option" id="loginButton">
+      Entrar na conta
+    </button>
+
+    <button class="account-option secondary" id="registerButton">
+      Criar conta
+    </button>
+
+    <button class="guest-option" id="guestButton">
+      Continuar sem conta
+    </button>
+  </div>
+</div>
+<!-- TELA DE LOGIN -->
+<div class="modal-overlay" id="loginModal">
+  <div class="account-modal">
+    <button class="modal-close" id="backToAccount">×</button>
+
+    <div class="account-logo">✦</div>
+
+    <h2>Entrar no Via Sancta</h2>
+    <p>Acesse sua conta para guardar seus favoritos.</p>
+
+    <input
+      type="email"
+      id="loginEmail"
+      placeholder="Seu e-mail"
+      class="login-input"
+    >
+
+    <input
+      type="password"
+      id="loginPassword"
+      placeholder="Sua senha"
+      class="login-input"
+    >
+
+    <button class="account-option" id="submitLogin">
+      Entrar
+    </button>
+    <button class="account-option secondary" id="googleLoginButton">
+  <img
+    src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+    alt="Google"
+    width="18"
+    style="vertical-align: middle; margin-right: 8px;"
+  >
+  Continuar com Google
+</button>
+
+    <button class="guest-option" id="backToHome">
+      Voltar
+    </button>
+  </div>
+</div>
+<!-- TELA DE CADASTRO -->
+<div class="modal-overlay" id="registerModal">
+  <div class="account-modal">
+    <button class="modal-close" id="backToAccountRegister">×</button>
+
+    <div class="account-logo">✦</div>
+
+    <h2>Criar conta</h2>
+    <p>Faça parte da comunidade Via Sancta!</p>
+
+    <input type="text" id="registerName"
+      placeholder="Seu nome completo" class="login-input">
+
+    <input type="email" id="registerEmail"
+      placeholder="Seu e-mail" class="login-input">
+
+    <input type="password" id="registerPassword"
+      placeholder="Sua senha" class="login-input">
+
+    <input type="password" id="confirmPassword"
+      placeholder="Confirme sua senha" class="login-input">
+
+    <button class="account-option" id="submitRegister">
+      Criar conta
+    </button>
+
+    <button class="guest-option" id="backToHomeRegister">
+      Voltar
+    </button>
+  </div>
+</div>
+
 </div>
 
 <script>
@@ -2249,7 +2456,165 @@ botoesOracao.forEach(botao => {
 });
 
 carregarSantoDoDia();
-</script>
+// JANELA DE CONTA
+const profileButton = document.getElementById("profileButton");
+const accountModal = document.getElementById("accountModal");
+const closeModal = document.getElementById("closeModal");
+const guestButton = document.getElementById("guestButton");
 
+profileButton.addEventListener("click", () => {
+  accountModal.style.display = "flex";
+});
+const loginModal = document.getElementById("loginModal");
+const loginButton = document.getElementById("loginButton");
+const backToAccount = document.getElementById("backToAccount");
+const backToHome = document.getElementById("backToHome");
+const registerModal = document.getElementById("registerModal");
+const registerButton = document.getElementById("registerButton");
+const backToAccountRegister = document.getElementById("backToAccountRegister");
+const backToHomeRegister = document.getElementById("backToHomeRegister");
+
+// ABRIR CADASTRO
+registerButton.addEventListener("click", () => {
+  accountModal.style.display = "none";
+  registerModal.style.display = "flex";
+});
+
+// VOLTAR PARA A JANELA DE CONTA
+backToAccountRegister.addEventListener("click", () => {
+  registerModal.style.display = "none";
+  accountModal.style.display = "flex";
+});
+
+// VOLTAR AO SITE
+backToHomeRegister.addEventListener("click", () => {
+  registerModal.style.display = "none";
+});
+
+loginButton.addEventListener("click", () => {
+  accountModal.style.display = "none";
+  loginModal.style.display = "flex";
+});
+
+backToAccount.addEventListener("click", () => {
+  loginModal.style.display = "none";
+  accountModal.style.display = "flex";
+});
+
+backToHome.addEventListener("click", () => {
+  loginModal.style.display = "none";
+});
+
+closeModal.addEventListener("click", () => {
+  accountModal.style.display = "none";
+});
+
+guestButton.addEventListener("click", () => {
+  accountModal.style.display = "none";
+});
+
+accountModal.addEventListener("click", (event) => {
+  if (event.target === accountModal) {
+    accountModal.style.display = "none";
+  }
+});
+</script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {
+  createUserWithEmailAndPassword,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {
+  GoogleAuthProvider,
+  signInWithPopup
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyD8_ZXCDVefZyq2uoRmZjL4dbgMqo0LwSI",
+    authDomain: "via-sancta-app.firebaseapp.com",
+    projectId: "via-sancta-app",
+    storageBucket: "via-sancta-app.firebasestorage.app",
+    messagingSenderId: "705363400533",
+    appId: "1:705363400533:web:3a47fac51ea57d24e601dc"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  
+  // LOGIN COM GOOGLE
+const googleLoginButton = document.getElementById("googleLoginButton");
+const googleProvider = new GoogleAuthProvider();
+
+googleLoginButton.addEventListener("click", async () => {
+  try {
+    await signInWithPopup(auth, googleProvider);
+
+    alert("Login com Google realizado com sucesso!");
+    document.getElementById("loginModal").style.display = "none";
+    document.getElementById("registerModal").style.display = "none";
+    document.getElementById("accountModal").style.display = "none";
+
+  } catch (error) {
+    console.error(error);
+    alert("Não foi possível entrar com o Google. Tente novamente.");
+  }
+});
+
+// CADASTRO REAL
+const submitRegister = document.getElementById("submitRegister");
+
+submitRegister.addEventListener("click", async () => {
+  const name = document.getElementById("registerName").value.trim();
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
+  const confirm = document.getElementById("confirmPassword").value;
+
+  if (!name || !email || !password || !confirm) {
+    alert("Preencha todos os campos!");
+    return;
+  }
+
+  if (password.length < 6) {
+    alert("A senha precisa ter pelo menos 6 caracteres.");
+    return;
+  }
+
+  if (password !== confirm) {
+    alert("As senhas não são iguais!");
+    return;
+  }
+
+  try {
+    const resultado = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    await updateProfile(resultado.user, {
+      displayName: name
+    });
+
+    alert("Conta criada com sucesso! Bem-vindo ao Via Sancta!");
+    document.getElementById("registerModal").style.display = "none";
+
+  } catch (error) {
+    if (error.code === "auth/email-already-in-use") {
+      alert("Esse e-mail já possui uma conta.");
+    } else if (error.code === "auth/invalid-email") {
+      alert("Digite um e-mail válido.");
+    } else if (error.code === "auth/weak-password") {
+      alert("Escolha uma senha mais forte.");
+    } else {
+      alert("Não foi possível criar a conta. Tente novamente.");
+      console.error(error);
+    }
+  }
+});
+
+  console.log("Firebase conectado!");
+</script>
 </body>
 </html>
