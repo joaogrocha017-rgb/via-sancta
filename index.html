@@ -1412,6 +1412,17 @@ footer {
   color: var(--text);
 }
 
+/* FOTO DE PERFIL */
+.account-user-photo {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent);
+  margin: 10px auto 18px;
+  box-shadow: 0 0 15px rgba(185, 163, 232, 0.2);
+}
+
 </style>
 </head>
 
@@ -2247,6 +2258,14 @@ footer {
 
     <!-- VISÃO DE QUEM ESTÁ LOGADO -->
     <div id="loggedAccountView" style="display: none;">
+      <img
+  id="accountUserPhoto"
+  class="account-user-photo"
+  src=""
+  alt="Foto de perfil"
+  style="display: none;"
+>
+
       <h2>Minha conta</h2>
       <p id="accountUserName"></p>
       <p id="accountUserEmail"></p>
@@ -3340,6 +3359,14 @@ onAuthStateChanged(auth, (user) => {
 
     guestView.style.display = "none";
     loggedView.style.display = "block";
+    const fotoUsuario = document.getElementById("accountUserPhoto");
+
+if (user.photoURL) {
+  fotoUsuario.src = user.photoURL;
+  fotoUsuario.style.display = "block";
+} else {
+  fotoUsuario.style.display = "none";
+}
 
     document.getElementById("accountUserName").textContent =
       user.displayName || "Usuário do Via Sancta";
