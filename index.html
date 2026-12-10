@@ -1,0 +1,2254 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Via Sancta</title>
+
+<style>
+:root {
+  --bg: #111318;
+  --panel: #1b1e26;
+  --panel2: #222630;
+  --text: #f1f0f5;
+  --muted: #999eac;
+  --accent: #b9a3e8;
+  --gold: #d6bd87;
+  --border: #303440;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+button, select { font: inherit; }
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 235px;
+  padding: 28px 17px;
+  border-right: 1px solid var(--border);
+  background: #15171d;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px;
+}
+
+.logo-placeholder {
+  width: 43px;
+  height: 43px;
+  border: 1px dashed #777184;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  font-size: 19px;
+}
+
+.brand strong { font-size: 17px; letter-spacing: .5px; }
+.brand small { display: block; color: var(--muted); margin-top: 4px; }
+
+.nav-label {
+  color: #747987;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 0 10px;
+  margin-bottom: 8px;
+}
+
+.nav {
+  display: grid;
+  gap: 6px;
+}
+
+.nav button {
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+  padding: 12px;
+  border-radius: 11px;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.nav button:hover, .nav button.active {
+  background: #292533;
+  color: var(--accent);
+}
+
+.sidebar-note {
+  margin-top: auto;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 35px clamp(20px, 5vw, 65px);
+  max-width: 1500px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+  gap: 15px;
+}
+
+.date-label { color: var(--muted); font-size: 13px; }
+
+.profile-dot {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--panel2);
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+h1 {
+  font-size: clamp(27px, 4vw, 38px);
+  margin: 0 0 10px;
+  letter-spacing: -1px;
+}
+
+h2 { font-size: 20px; margin: 0 0 12px; }
+h3 { font-size: 16px; margin: 0 0 8px; }
+
+.subtitle {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0 0 27px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+  min-width: 0;
+}
+
+.welcome {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 90% 10%, #453b5940, transparent 50%),
+    var(--panel);
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.welcome p, .card p {
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+.companion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 220px;
+}
+
+.saint-symbol {
+  width: 85px;
+  height: 85px;
+  border-radius: 27px;
+  background: #302a3b;
+  display: grid;
+  place-items: center;
+  font-size: 42px;
+  margin-bottom: 12px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.companion small { color: var(--muted); margin-top: 5px; }
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 28px 0 14px;
+}
+
+.section-heading span { color: var(--muted); font-size: 12px; }
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+
+.quick-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: .2s;
+  color: var(--text);
+  text-align: left;
+}
+
+.quick-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.quick-icon { font-size: 23px; margin-bottom: 15px; }
+.quick-card p { color: var(--muted); font-size: 12px; margin: 7px 0 0; }
+
+.action {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 15px;
+  color: #17141e;
+  background: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.action.secondary {
+  color: var(--text);
+  background: var(--panel2);
+  border: 1px solid var(--border);
+}
+
+select {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px;
+  border-radius: 10px;
+  width: 100%;
+  margin: 10px 0;
+}
+
+.prayer-box {
+  background: var(--panel2);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  padding: 22px;
+  margin: 16px 0;
+  line-height: 1.9;
+  color: #d7d5df;
+  transition: all 0.25s ease;
+}
+
+.prayer-box:hover {
+  border-color: rgba(190, 160, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.prayer-box strong {
+  display: block;
+  color: #ffffff;
+  font-size: 17px;
+  margin-bottom: 9px;
+}
+
+.prayer-box p {
+  margin: 0;
+}
+
+.counter {
+  font-size: 38px;
+  color: var(--accent);
+  margin: 15px 0;
+  font-weight: 650;
+}
+
+.info-line {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+footer {
+  color: #777d8b;
+  font-size: 11px;
+  text-align: center;
+  padding: 35px 0 10px;
+}
+
+@media (max-width: 760px) {
+  .app { display: block; }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    padding: 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { padding: 3px 8px; }
+  .nav-label, .sidebar-note { display: none; }
+  .nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 5px;
+    padding-bottom: 3px;
+  }
+  .nav button { white-space: nowrap; padding: 10px; font-size: 12px; }
+  main { padding: 25px 17px; }
+  .hero { grid-template-columns: 1fr; }
+  .companion { min-height: 180px; }
+  .quick-grid { grid-template-columns: repeat(2, 1fr); }
+  .topbar { margin-bottom: 25px; }
+}
+
+@media (max-width: 390px) {
+  .quick-grid { grid-template-columns: 1fr 1fr; }
+  .quick-card { padding: 15px; }
+}
+
+/* VIA SANCTA — VISUAL DO TERÇO */
+
+.terco-header {
+  margin-bottom: 25px;
+}
+
+.terco-header h1 {
+  margin: 8px 0;
+  font-size: 32px;
+}
+
+.terco-header p {
+  color: #aaa6b8;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  color: #bca6e8;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.terco-panel {
+  background: #201e27;
+  border: 1px solid #35313f;
+  border-radius: 20px;
+  padding: 25px;
+  max-width: 760px;
+}
+
+.terco-panel label {
+  display: block;
+  margin-bottom: 10px;
+  color: #c9c2d6;
+}
+
+.terco-panel select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  background: #302c39;
+  border: 1px solid #494254;
+  color: #fff;
+  font-size: 15px;
+}
+
+.rosario-visual {
+  text-align: center;
+  padding: 25px 5px;
+  margin: 15px 0;
+}
+
+.rosario-topo {
+  color: #c5a5f5;
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.contas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  max-width: 430px;
+  margin: auto;
+}
+
+.conta {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid #9b87bc;
+  background: #393244;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.conta.ativa {
+  background: #d2b5ff;
+  box-shadow: 0 0 12px #b58be9;
+  transform: scale(1.35);
+}
+
+.conta.concluida {
+  background: #8d73b5;
+}
+
+.rosario-centro {
+  color: #c5a5f5;
+  font-size: 23px;
+  margin-top: 18px;
+}
+
+#progressoRosario {
+  color: #aaa6b8;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.oracao-atual {
+  background: #292632;
+  border-radius: 15px;
+  padding: 22px;
+  margin-top: 10px;
+  min-height: 170px;
+}
+
+#etapaTerco {
+  color: #bca6e8;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.oracao-atual h2 {
+  margin: 12px 0;
+  font-size: 22px;
+}
+
+.oracao-atual p {
+  color: #d0cbd8;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+#meditacaoTerco {
+  color: #bca6e8;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.terco-botoes {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.terco-botoes button,
+#reiniciarTerco {
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#voltarTerco {
+  background: #393442;
+  color: white;
+}
+
+#avancarTerco {
+  background: #b99be7;
+  color: #211b2c;
+  flex: 1;
+}
+
+#reiniciarTerco {
+  background: transparent;
+  color: #aaa6b8;
+  margin-top: 12px;
+  padding-left: 0;
+}
+
+@media (max-width: 600px) {
+  .terco-panel {
+    padding: 17px;
+  }
+
+  .terco-header h1 {
+    font-size: 27px;
+  }
+}
+
+/* VIA SANCTA — LITURGIA DIÁRIA */
+
+.liturgia-header {
+  margin-bottom: 25px;
+}
+
+.liturgia-header h1 {
+  font-size: 32px;
+  margin: 8px 0;
+}
+
+.liturgia-header p {
+  color: #aaa6b8;
+  line-height: 1.6;
+}
+
+.liturgia-data {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  background: #201e27;
+  border: 1px solid #35313f;
+  padding: 20px;
+  border-radius: 17px;
+  margin-bottom: 18px;
+}
+
+.liturgia-data span {
+  color: #bca6e8;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.liturgia-data h2 {
+  margin: 8px 0 0;
+  font-size: 20px;
+}
+
+.liturgia-cor {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.liturgia-cor span {
+  font-size: 18px;
+}
+
+.liturgia-cor p {
+  color: #c9c2d6;
+  font-size: 13px;
+}
+
+.liturgia-aviso {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #292632;
+  border-radius: 13px;
+  padding: 15px;
+  margin-bottom: 20px;
+  color: #c9c2d6;
+  font-size: 13px;
+}
+
+.liturgia-aviso span {
+  color: #c5a5f5;
+  font-size: 20px;
+}
+
+.leituras-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.leitura-card {
+  background: #201e27;
+  border: 1px solid #35313f;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.leitura-card summary {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.leitura-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.leitura-card summary > span:first-child {
+  color: #bca6e8;
+  font-size: 13px;
+}
+
+.leitura-card summary div {
+  flex: 1;
+}
+
+.leitura-card h3 {
+  font-size: 15px;
+  margin: 0 0 5px;
+}
+
+.leitura-card summary p {
+  color: #aaa6b8;
+  font-size: 12px;
+  margin: 0;
+}
+
+.leitura-card .seta {
+  color: #bca6e8;
+  transition: transform 0.2s;
+}
+
+.leitura-card[open] .seta {
+  transform: rotate(180deg);
+}
+
+.leitura-conteudo {
+  border-top: 1px solid #35313f;
+  padding: 20px;
+  color: #d0cbd8;
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+.evangelho-card {
+  border-color: #786392;
+  background: #25212e;
+}
+
+.evangelho-card h3 {
+  color: #d2b5ff;
+}
+
+.liturgia-rodape {
+  margin-top: 22px;
+  padding: 20px;
+  text-align: center;
+  background: #201e27;
+  border-radius: 15px;
+}
+
+.liturgia-rodape p {
+  color: #bca6e8;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.liturgia-rodape button {
+  background: #b99be7;
+  color: #211b2c;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .liturgia-header h1 {
+    font-size: 27px;
+  }
+
+  .liturgia-data {
+    padding: 16px;
+  }
+}
+
+/* VIA SANCTA — SANTO DO DIA */
+
+.santo-header {
+  margin-bottom: 25px;
+}
+
+.santo-header h1 {
+  font-size: 32px;
+  margin: 8px 0;
+}
+
+.santo-header p {
+  color: #aaa6b8;
+  line-height: 1.6;
+}
+
+.santo-data {
+  background: #201e27;
+  border: 1px solid #35313f;
+  padding: 18px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+.santo-data span,
+.santo-nome-box span {
+  color: #bca6e8;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.santo-data h2 {
+  font-size: 19px;
+  margin: 9px 0 0;
+}
+
+.santo-aviso {
+  padding: 22px;
+  background: #292632;
+  border-radius: 15px;
+  color: #c9c2d6;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.santo-imagem-box {
+  width: 100%;
+  max-width: 390px;
+  height: 360px;
+  margin: 0 auto 24px;
+  background: linear-gradient(145deg, #292632, #19171f);
+  border: 1px solid #62566f;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.santo-imagem-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.santo-nome-box {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.santo-nome-box h2 {
+  font-size: 27px;
+  margin-top: 10px;
+  color: #eee8f7;
+}
+
+.santo-card {
+  background: #201e27;
+  border: 1px solid #35313f;
+  border-radius: 16px;
+  padding: 21px;
+  margin-bottom: 13px;
+}
+
+.santo-card h3 {
+  color: #c5a5f5;
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+
+.santo-card p {
+  color: #d0cbd8;
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+@media (max-width: 600px) {
+  .santo-header h1 {
+    font-size: 27px;
+  }
+
+  .santo-imagem-box {
+    height: 280px;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+
+/* CATEGORIAS DE ORAÇÕES */
+
+.prayer-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0;
+}
+
+.prayer-category {
+  background: var(--panel2);
+  color: #c9c5d5;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 13px 20px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.prayer-category:hover {
+  background: #292438;
+  border-color: #8d75bd;
+  transform: translateY(-2px);
+}
+
+.prayer-category.active {
+  background: #7557a8;
+  color: white;
+  border-color: #9b7bd4;
+  box-shadow: 0 4px 16px rgba(117,87,168,0.25);
+}
+
+/* ESCOLHA DO SANTO */
+
+.saint-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.saint-option {
+  background: var(--panel2);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 22px 12px;
+  color: #d7d5df;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 125px;
+  transition: all 0.25s ease;
+}
+
+.saint-option span {
+  font-size: 30px;
+}
+
+.saint-option strong {
+  font-size: 13px;
+  text-align: center;
+}
+
+.saint-option:hover {
+  transform: translateY(-4px);
+  border-color: #8d75bd;
+  background: #292438;
+}
+
+.saint-option.selected {
+  background: #302744;
+  border: 1px solid #a88bd8;
+  box-shadow: 0 0 18px rgba(141,117,189,0.2);
+  color: white;
+}
+
+.saint-option img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+
+.saint-home-image {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 12px;
+  border-radius: 12px;
+}
+
+.app-logo {
+  width: 180px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 20px auto;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.sidebar-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+
+.daily-inspiration {
+  margin-bottom: 28px;
+  padding: 24px;
+  border: 1px solid rgba(168, 139, 216, 0.25);
+  background: linear-gradient(135deg, #292438, #1c1a27);
+  border-radius: 18px;
+}
+
+.daily-inspiration h2 {
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 12px 0;
+  color: #ffffff;
+}
+
+.daily-inspiration p {
+  color: #b9a5dc;
+  font-size: 13px;
+  margin: 0;
+}
+
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="brand">
+    <img src="imagens/logo.png" alt="Logo Via Sancta" class="sidebar-logo">
+    <div>
+      <strong>VIA SANCTA</strong>
+      <small>Um caminho de fé</small>
+    </div>
+  </div>
+
+  <div>
+    <div class="nav-label">MENU PRINCIPAL</div>
+    <nav class="nav">
+      <button class="active" data-page="inicio">⌂ Início</button>
+      <button data-page="terco">◉ Terço</button>
+      <button data-page="liturgia">▤ Liturgia</button>
+      <button data-page="santo">✧ Santo do dia</button>
+      <button data-page="historico-santos">✧ Calendário de Santos</button>
+      <button data-page="oracoes">♡ Orações</button>
+      <button data-page="calendario">▦ Calendário</button>
+      <button data-page="config">⚙ Configurações</button>
+    </nav>
+  </div>
+
+  <div class="sidebar-note">
+    “Permanecei em mim, e eu permanecerei em vós.”
+    <br>João 15,4
+  </div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <div class="date-label" id="today"></div>
+    <div class="profile-dot">✦</div>
+  </div>
+
+  <!-- INÍCIO -->
+  <section class="page active" id="inicio">
+    <div class="eyebrow">SEJA BEM-VINDO</div>
+    <h1>Um momento com Deus.</h1>
+    <p class="subtitle">Encontre aqui um espaço para fortalecer sua fé, aprender e caminhar com a Igreja.</p>
+
+    <div class="hero">
+      <div class="card welcome">
+        <div class="eyebrow">SEU CAMINHO ESPIRITUAL</div>
+        <h2>Pequenos passos, uma grande caminhada.</h2>
+        <p>Reserve alguns minutos do seu dia para a oração, a Palavra e a reflexão.</p>
+        <button class="action" onclick="navigate('terco')">Começar a rezar</button>
+      </div>
+
+      <div class="card companion">
+  <img id="saintEmoji" class="saint-home-image" src="santos/carlo.png" alt="Santo escolhido">
+  <div id="saintEmojiFallback" class="saint-symbol" hidden>✦</div>
+  <h3 id="saintName">Escolha seu santo</h3>
+  <small>Seu companheiro de fé</small>
+  <button class="action secondary" onclick="navigate('config')">Escolher santo</button>
+</div>
+</div>
+
+<div class="card daily-inspiration">
+  <div class="eyebrow">INSPIRAÇÃO DO DIA</div>
+  <h2 id="inspirationText">"Tudo posso naquele que me fortalece."</h2>
+  <p id="inspirationAuthor">Filipenses 4,13</p>
+  <button class="action secondary" onclick="shareInspiration()">
+  Compartilhar inspiração
+</button>
+</div>
+
+    <div class="section-heading">
+      <h2>Explore o Via Sancta</h2>
+      <span>SEU ESPAÇO DE FÉ</span>
+    </div>
+
+    <div class="quick-grid">
+      <button class="quick-card" onclick="navigate('terco')">
+        <div class="quick-icon">◉</div>
+        <h3>Terço</h3>
+        <p>Um momento de oração.</p>
+      </button>
+      <button class="quick-card" onclick="navigate('liturgia')">
+        <div class="quick-icon">▤</div>
+        <h3>Liturgia</h3>
+        <p>Palavra e Evangelho.</p>
+      </button>
+      <button class="quick-card" onclick="navigate('santo')">
+        <div class="quick-icon">✧</div>
+        <h3>Santo do dia</h3>
+        <p>Conheça testemunhos de fé.</p>
+      </button>
+      <button class="quick-card" onclick="navigate('oracoes')">
+        <div class="quick-icon">♡</div>
+        <h3>Orações</h3>
+        <p>Reze com a Igreja.</p>
+      </button>
+      <button class="quick-card" onclick="navigate('calendario')">
+        <div class="quick-icon">▦</div>
+        <h3>Calendário</h3>
+        <p>Tempos e celebrações.</p>
+      </button>
+      <button class="quick-card" onclick="navigate('config')">
+        <div class="quick-icon">⚙</div>
+        <h3>Personalizar</h3>
+        <p>Deixe o app com sua cara.</p>
+      </button>
+    </div>
+  </section>
+
+  <!-- TERÇO -->
+ 
+<section class="page" id="terco">
+  <div class="terco-header">
+    <span class="eyebrow">MOMENTO DE ORAÇÃO</span>
+    <h1>O Santo Terço</h1>
+    <p>Reserve este momento para contemplar a vida de Jesus com Maria.</p>
+  </div>
+
+  <div class="terco-panel">
+    <label for="misterioEscolhido">Escolha os mistérios</label>
+    <select id="misterioEscolhido">
+      <option value="gozosos">Mistérios Gozosos</option>
+      <option value="luminosos">Mistérios Luminosos</option>
+      <option value="dolorosos">Mistérios Dolorosos</option>
+      <option value="gloriosos">Mistérios Gloriosos</option>
+    </select>
+
+    <div class="rosario-visual">
+      <div class="rosario-topo">✝</div>
+      <div class="contas" id="contasRosario"></div>
+      <div class="rosario-centro">✦</div>
+      <p id="progressoRosario">Preparando a oração</p>
+    </div>
+
+    <div class="oracao-atual">
+      <span id="etapaTerco">PREPARAÇÃO</span>
+      <h2 id="tituloOracao">Sinal da Cruz</h2>
+      <p id="textoOracao">Em nome do Pai, do Filho e do Espírito Santo. Amém.</p>
+      <p id="meditacaoTerco"></p>
+    </div>
+
+    <div class="terco-botoes">
+      <button type="button" id="voltarTerco">Voltar</button>
+      <button type="button" id="avancarTerco">Avançar</button>
+    </div>
+
+    <button type="button" id="reiniciarTerco">Recomeçar o Terço</button>
+  </div>
+</section>
+
+  <!-- LITURGIA -->
+ 
+<section class="page" id="liturgia">
+  <div class="liturgia-header">
+    <span class="eyebrow">PALAVRA DE DEUS</span>
+    <h1>Liturgia Diária</h1>
+    <p>Acompanhe a Palavra e viva cada dia mais perto de Deus.</p>
+  </div>
+
+  <div class="liturgia-data">
+    <div>
+      <span>DATA DA CELEBRAÇÃO</span>
+      <h2 id="dataLiturgia">Carregando...</h2>
+    </div>
+    <div class="liturgia-cor">
+      <span>●</span>
+      <p id="corLiturgia">Tempo litúrgico</p>
+    </div>
+  </div>
+
+  <div class="liturgia-aviso" id="avisoLiturgia">
+    <span>✦</span>
+    <p>Preparando as leituras do dia...</p>
+  </div>
+
+  <div class="leituras-lista">
+    <details class="leitura-card" open>
+      <summary>
+        <span>01</span>
+        <div>
+          <h3>Primeira Leitura</h3>
+          <p id="referenciaPrimeira">Aguardando dados</p>
+        </div>
+        <span class="seta">⌄</span>
+      </summary>
+      <div class="leitura-conteudo" id="textoPrimeira">
+        A leitura aparecerá aqui.
+      </div>
+    </details>
+
+    <details class="leitura-card">
+      <summary>
+        <span>02</span>
+        <div>
+          <h3>Salmo Responsorial</h3>
+          <p id="referenciaSalmo">Aguardando dados</p>
+        </div>
+        <span class="seta">⌄</span>
+      </summary>
+      <div class="leitura-conteudo" id="textoSalmo">
+        O salmo aparecerá aqui.
+      </div>
+    </details>
+
+    <details class="leitura-card">
+      <summary>
+        <span>03</span>
+        <div>
+          <h3>Segunda Leitura</h3>
+          <p id="referenciaSegunda">Quando houver</p>
+        </div>
+        <span class="seta">⌄</span>
+      </summary>
+      <div class="leitura-conteudo" id="textoSegunda">
+        A segunda leitura aparecerá aqui, quando houver.
+      </div>
+    </details>
+
+    <details class="leitura-card evangelho-card">
+      <summary>
+        <span>04</span>
+        <div>
+          <h3>Santo Evangelho</h3>
+          <p id="referenciaEvangelho">Aguardando dados</p>
+        </div>
+        <span class="seta">⌄</span>
+      </summary>
+      <div class="leitura-conteudo" id="textoEvangelho">
+        O Evangelho aparecerá aqui.
+      </div>
+    </details>
+  </div>
+
+  <div class="liturgia-rodape">
+    <p>✦ Que a Palavra de Deus ilumine seu caminho.</p>
+    <button type="button" id="concluirLiturgia">
+      Marcar como lida
+    </button>
+  </div>
+</section>
+
+
+  <!-- SANTO DO DIA -->
+ 
+<section class="page" id="santo">
+  <div class="santo-header">
+    <span class="eyebrow">INSPIRAÇÃO PARA SUA FÉ</span>
+    <h1>Santo do Dia</h1>
+    <p>Conheça aqueles que dedicaram suas vidas a Deus.</p>
+  </div>
+
+  <div class="santo-data">
+    <span>CELEBRAÇÃO DE HOJE</span>
+    <h2 id="dataSanto">Carregando data...</h2>
+  </div>
+
+  <div id="santoCarregando" class="santo-aviso">
+    Procurando o santo de hoje...
+  </div>
+
+  <div id="santoConteudo" hidden>
+    <div class="santo-imagem-box">
+      <img id="imagemSanto" alt="Imagem do santo do dia">
+    </div>
+
+    <div class="santo-nome-box">
+      <span>CONHEÇA SUA HISTÓRIA</span>
+      <h2 id="nomeSanto"></h2>
+    </div>
+
+    <div class="santo-card">
+      <h3>História</h3>
+      <p id="historiaSanto"></p>
+      <a id="fonteSanto" href="#" target="_blank" rel="noopener" hidden>
+  Fonte da história
+</a>
+    </div>
+
+    <div class="santo-card">
+      <h3>Reflexão</h3>
+      <p id="reflexaoSanto"></p>
+    </div>
+
+    <div class="santo-card">
+      <h3>Oração</h3>
+      <p id="oracaoSanto"></p>
+    </div>
+  </div>
+
+  <div id="santoErro" hidden class="santo-aviso">
+    Não conseguimos carregar o santo de hoje.
+    Tente novamente mais tarde.
+  </div>
+</section>
+
+<!-- HISTÓRICO DE SANTOS -->
+<section class="page" id="historico-santos">
+
+  <div class="santo-header">
+    <span class="eyebrow">EXPLORE A VIDA DOS SANTOS</span>
+    <h1>Calendário de Santos</h1>
+    <p>Conheça as celebrações e os santos de outras datas.</p>
+  </div>
+
+  <div class="santo-card">
+    <h3>Escolha uma data</h3>
+    <input type="date" id="dataHistorico">
+    <button id="buscarHistorico">Consultar celebração</button>
+  </div>
+
+  <div id="historicoResultado" class="santo-card" hidden>
+    <h3 id="historicoNome"></h3>
+    <p id="historicoMensagem"></p>
+  </div>
+
+</section>
+
+
+  
+<!-- ORAÇÕES -->
+<section class="page" id="oracoes">
+
+  <div class="santo-header">
+    <span class="eyebrow">REZE CONOSCO</span>
+    <h1>Orações</h1>
+    <p>Encontre uma oração para cada momento da sua caminhada de fé.</p>
+  </div>
+
+  <div class="prayer-categories">
+    <button class="prayer-category active" data-category="tradicionais">✧ Tradicionais</button>
+    <button class="prayer-category" data-category="maria">✿ Nossa Senhora</button>
+    <button class="prayer-category" data-category="santos">✦ Aos santos</button>
+    <button class="prayer-category" data-category="momentos">☼ Manhã e noite</button>
+  </div>
+
+  <div id="listaOracoes">
+
+    <div class="prayer-group" data-group="tradicionais">
+      <div class="card">
+        <h2>Orações tradicionais</h2>
+
+        <div class="prayer-box"><strong>Sinal da Cruz</strong><p>Em nome do Pai, do Filho e do Espírito Santo. Amém.</p></div>
+
+        <div class="prayer-box"><strong>Pai-Nosso</strong><p>Pai nosso que estais nos céus, santificado seja o vosso nome. Venha a nós o vosso Reino. Seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje. Perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido. E não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.</p></div>
+
+        <div class="prayer-box"><strong>Ave-Maria</strong><p>Ave Maria, cheia de graça, o Senhor é convosco. Bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora de nossa morte. Amém.</p></div>
+
+        <div class="prayer-box"><strong>Glória ao Pai</strong><p>Glória ao Pai, ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.</p></div>
+      </div>
+    </div>
+
+    <div class="prayer-group" data-group="maria" hidden>
+      <div class="card">
+        <h2>Orações a Nossa Senhora</h2>
+        <div class="prayer-box"><strong>Salve-Rainha</strong><p>Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva. A vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei. E depois deste desterro, mostrai-nos Jesus, bendito fruto do vosso ventre. Ó clemente, ó piedosa, ó doce sempre Virgem Maria. Rogai por nós, Santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Amém.</p></div>
+      </div>
+    </div>
+
+    <div class="prayer-group" data-group="santos" hidden>
+      <div class="card">
+        <h2>Orações aos santos</h2>
+        <div class="prayer-box"><strong>Oração a São Miguel Arcanjo</strong><p>São Miguel Arcanjo, defendei-nos no combate, sede nosso refúgio contra as maldades e ciladas do demônio. Ordene-lhe Deus, instantemente o pedimos. E vós, príncipe da milícia celeste, pelo poder divino, precipitai no inferno a Satanás e aos outros espíritos malignos que andam pelo mundo para perder as almas. Amém.</p></div>
+      </div>
+    </div>
+
+    <div class="prayer-group" data-group="momentos" hidden>
+      <div class="card">
+        <h2>Orações para cada momento</h2>
+        <div class="prayer-box"><strong>Oração da manhã</strong><p>Senhor, agradeço por este novo dia. Guia meus passos, ilumina minhas escolhas e ajuda-me a viver com amor, fé e esperança. Amém.</p></div>
+        <div class="prayer-box"><strong>Oração da noite</strong><p>Senhor, obrigado por mais este dia. Perdoa minhas faltas, abençoa minha família e concede-me uma noite tranquila. Que eu possa acordar amanhã com o coração renovado. Amém.</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- CALENDÁRIO -->
+  <section class="page" id="calendario">
+    <div class="eyebrow">TEMPO DA IGREJA</div>
+    <h1>Calendário católico</h1>
+    <p class="subtitle">Acompanhe solenidades, festas, memórias e tempos litúrgicos.</p>
+    <div class="card">
+      <h2>Calendário litúrgico</h2>
+      <p>Esta seção será preenchida com as datas e celebrações do calendário da Igreja.</p>
+      <p class="info-line">Ainda não há eventos conectados nesta versão.</p>
+    </div>
+  </section>
+
+  <!-- CONFIGURAÇÕES -->
+  <section class="page" id="config">
+    <div class="eyebrow">DO SEU JEITO</div>
+    <h1>Configurações</h1>
+    <p class="subtitle">Personalize sua experiência no Via Sancta.</p>
+    <div class="card saint-chooser">
+  <h2>Meu santo companheiro</h2>
+  <p>Escolha quem vai acompanhar sua caminhada de fé.</p>
+
+  <div class="saint-grid" id="saintGrid">
+
+    <button class="saint-option" data-saint="carlo" onclick="saveSaint('carlo')">
+     <img src="santos/carlo.png" alt="São Carlo Acutis">
+      <strong>São Carlo Acutis</strong>
+    </button>
+
+    <button class="saint-option" data-saint="francisco" onclick="saveSaint('francisco')">
+      <img src="santos/francisco.png" alt="São Francisco de Assis">
+      <strong>São Francisco de Assis</strong>
+    </button>
+
+    <button class="saint-option" data-saint="teresa" onclick="saveSaint('teresa')">
+      <img src="santos/teresa.png" alt="Santa Teresinha">
+      <strong>Santa Teresinha</strong>
+    </button>
+
+    <button class="saint-option" data-saint="jose" onclick="saveSaint('jose')">
+      <img src="santos/jose.png" alt="São José">
+      <strong>São José</strong>
+    </button>
+
+    <button class="saint-option" data-saint="maria" onclick="saveSaint('maria')">
+      <img src="santos/maria.png" alt="Nossa Senhora">
+      <strong>Nossa Senhora</strong>
+    </button>
+
+    <button class="saint-option" data-saint="miguel" onclick="saveSaint('miguel')">
+      <img src="santos/miguel.png" alt="São Miguel Arcanjo">
+      <strong>São Miguel Arcanjo</strong>
+    </button>
+
+    <button class="saint-option" data-saint="antonio" onclick="saveSaint('antonio')">
+      <img src="santos/antonio.png" alt="Santo Antônio">
+      <strong>Santo Antônio</strong>
+    </button>
+
+    <button class="saint-option" data-saint="padrepio" onclick="saveSaint('padrepio')">
+      <img src="santos/padrepio.png" alt="São Padre Pio">
+      <strong>São Padre Pio</strong>
+    </button>
+
+    <button class="saint-option" data-saint="domingos" onclick="saveSaint('domingos')">
+      <img src="santos/domingos.png" alt="São Domingos Sávio">
+      <strong>São Domingos Sávio</strong>
+    </button>
+
+    <button class="saint-option" data-saint="joana" onclick="saveSaint('joana')">
+      <img src="santos/joana.png" alt="Santa Joana d'Arc">
+      <strong>Santa Joana d'Arc</strong>
+    </button>
+
+    <button class="saint-option" data-saint="agostinho" onclick="saveSaint('agostinho')">
+      <img src="santos/agostinho.png" alt="Santo Agostinho">
+      <strong>Santo Agostinho</strong>
+    </button>
+
+    <button class="saint-option" data-saint="rita" onclick="saveSaint('rita')">
+      <img src="santos/rita.png" alt="Santa Rita de Cássia">
+      <strong>Santa Rita de Cássia</strong>
+    </button>
+
+    <button class="saint-option" data-saint="joaopaulo" onclick="saveSaint('joaopaulo')">
+      <img src="santos/joaopaulo.png" alt="São João Paulo II">
+      <strong>São João Paulo II</strong>
+    </button>
+
+    <button class="saint-option" data-saint="luzia" onclick="saveSaint('luzia')">
+      <img src="santos/luzia.png" alt="Santa Luzia">
+      <strong>Santa Luzia</strong>
+    </button>
+
+    <button class="saint-option" data-saint="bento" onclick="saveSaint('bento')">
+      <img src="santos/bento.png" alt="São Bento">
+      <strong>São Bento</strong>
+    </button>
+
+  </div>
+</div>
+      <p class="info-line">Sua escolha ficará salva neste navegador.</p>
+    </div>
+    <div class="card" style="margin-top:15px">
+      <h2>Identidade visual</h2>
+      <img src="imagens/logo.png" alt="Logo Via Sancta" class="app-logo">
+      <p class="info-line">Via Sancta · Um caminho de fé.</p>
+    </div>
+  </section>
+
+  <footer>VIA SANCTA · UM CAMINHO DE FÉ</footer>
+</main>
+</div>
+
+<script>
+const pages = document.querySelectorAll(".page");
+const navButtons = document.querySelectorAll(".nav button");
+
+function navigate(pageId) {
+  pages.forEach(page => page.classList.toggle("active", page.id === pageId));
+  navButtons.forEach(button =>
+    button.classList.toggle("active", button.dataset.page === pageId)
+  );
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+navButtons.forEach(button => {
+  button.addEventListener("click", () => navigate(button.dataset.page));
+});
+
+const saints = {
+  carlo: { name: "São Carlo Acutis", emoji: "✦", image: "santos/carlo.png" },
+  francisco: { name: "São Francisco de Assis", emoji: "🕊", image: "santos/francisco.png" },
+  teresa: { name: "Santa Teresinha", emoji: "🌹", image: "santos/teresa.png" },
+  jose: { name: "São José", emoji: "✧", image: "santos/jose.png" },
+  maria: { name: "Nossa Senhora", emoji: "☆", image: "santos/maria.png" },
+  miguel: { name: "São Miguel Arcanjo", emoji: "⚔", image: "santos/miguel.png" },
+  antonio: { name: "Santo Antônio", emoji: "🌿", image: "santos/antonio.png" },
+  padrepio: { name: "São Padre Pio", emoji: "✝", image: "santos/padrepio.png" },
+  domingos: { name: "São Domingos Sávio", emoji: "✦", image: "santos/domingos.png" },
+  joana: { name: "Santa Joana d'Arc", emoji: "⚜", image: "santos/joana.png" },
+  agostinho: { name: "Santo Agostinho", emoji: "📖", image: "santos/agostinho.png" },
+  rita: { name: "Santa Rita de Cássia", emoji: "🌹", image: "santos/rita.png" },
+  joaopaulo: { name: "São João Paulo II", emoji: "✝", image: "santos/joaopaulo.png" },
+  luzia: { name: "Santa Luzia", emoji: "🕯", image: "santos/luzia.png" },
+  bento: { name: "São Bento", emoji: "✝", image: "santos/bento.png" }
+};
+const inspirations = [
+  {
+    text: "Tudo posso naquele que me fortalece.",
+    author: "Filipenses 4,13"
+  },
+  {
+    text: "O Senhor é meu pastor, nada me faltará.",
+    author: "Salmo 23,1"
+  },
+  {
+    text: "A minha graça te basta.",
+    author: "2 Coríntios 12,9"
+  },
+  {
+    text: "Não tenhas medo, pois estou contigo.",
+    author: "Isaías 41,10"
+  },
+  {
+    text: "Amai-vos uns aos outros.",
+    author: "João 13,34"
+  }
+];
+
+function saveSaint(selected) {
+  localStorage.setItem("viaSanctaSaint", selected);
+  showSaint();
+}
+function showSaint() {
+  const selected = localStorage.getItem("viaSanctaSaint") || "carlo";
+  const saint = saints[selected];
+
+  document.getElementById("saintName").textContent = saint.name;
+
+  const image = document.getElementById("saintEmoji");
+  const fallback = document.getElementById("saintEmojiFallback");
+
+  if (saint.image) {
+    image.src = saint.image;
+    image.alt = saint.name;
+    image.hidden = false;
+    fallback.hidden = true;
+  } else {
+    image.hidden = true;
+    fallback.textContent = saint.emoji;
+    fallback.hidden = false;
+  }
+
+  document.querySelectorAll(".saint-option").forEach(button => {
+    button.classList.toggle("selected", button.dataset.saint === selected);
+  });
+}
+function showDailyInspiration() {
+  const today = new Date();
+  const startOfYear = new Date(today.getFullYear(), 0, 0);
+  const dayOfYear = Math.floor((today - startOfYear) / 86400000);
+
+  const index = dayOfYear % inspirations.length;
+  const inspiration = inspirations[index];
+
+  document.getElementById("inspirationText").textContent =
+    '"' + inspiration.text + '"';
+
+  document.getElementById("inspirationAuthor").textContent =
+    inspiration.author;
+}
+function shareInspiration() {
+  const text = document.getElementById("inspirationText").textContent;
+  const author = document.getElementById("inspirationAuthor").textContent;
+
+  const message = `${text}\n${author}\n\nCompartilhado pelo Via Sancta — Um caminho de fé.`;
+
+  if (navigator.share) {
+    navigator.share({
+      title: "Inspiração do dia — Via Sancta",
+      text: message
+    });
+  } else {
+    navigator.clipboard.writeText(message)
+      .then(() => alert("Inspiração copiada!"))
+      .catch(() => alert("Não foi possível compartilhar."));
+  }
+}
+
+let decade = 0;
+const decadeMessages = [
+  "Comece pelo sinal da cruz e sua intenção.",
+  "Primeira dezena: medite o primeiro mistério.",
+  "Segunda dezena: continue sua meditação.",
+  "Terceira dezena: siga em oração.",
+  "Quarta dezena: continue com fé.",
+  "Quinta dezena: última dezena do terço.",
+  "Terço concluído. Encerre com suas orações finais."
+];
+
+function updateDecade() {
+  document.getElementById("decadeCount").textContent = Math.min(decade, 5) + " / 5";
+  document.getElementById("decadeText").textContent = decadeMessages[decade];
+}
+
+function nextDecade() {
+  if (decade < 6) decade++;
+  updateDecade();
+}
+
+function resetDecade() {
+  decade = 0;
+  updateDecade();
+}
+
+document.getElementById("today").textContent =
+  new Date().toLocaleDateString("pt-BR", {
+    weekday: "long", day: "numeric", month: "long", year: "numeric"
+  });
+
+showSaint();
+showDailyInspiration();
+updateDecade();
+</script>
+
+<script>
+(() => {
+  const misterios = {
+    gozosos: [
+      ["A Anunciação do Anjo a Maria", "Contemple o sim de Maria ao chamado de Deus."],
+      ["A Visitação de Maria a Isabel", "Maria leva Jesus consigo e serve sua prima Isabel."],
+      ["O Nascimento de Jesus", "Contemple a humildade de Jesus que nasce em Belém."],
+      ["A Apresentação de Jesus no Templo", "Maria e José apresentam Jesus ao Senhor."],
+      ["A Perda e o Encontro de Jesus no Templo", "Jesus é encontrado por Maria e José na casa do Pai."]
+    ],
+    luminosos: [
+      ["O Batismo de Jesus no Jordão", "Jesus é batizado e manifesta sua missão."],
+      ["As Bodas de Caná", "Maria nos ensina: fazei tudo o que Ele vos disser."],
+      ["O Anúncio do Reino de Deus", "Jesus anuncia a conversão e a chegada do Reino."],
+      ["A Transfiguração de Jesus", "Os discípulos contemplam a glória de Jesus."],
+      ["A Instituição da Eucaristia", "Jesus oferece seu Corpo e Sangue na Última Ceia."]
+    ],
+    dolorosos: [
+      ["A Agonia de Jesus no Horto", "Jesus reza ao Pai e aceita sua vontade."],
+      ["A Flagelação de Jesus", "Contemple o sofrimento de Jesus por amor à humanidade."],
+      ["A Coroação de Espinhos", "Jesus é humilhado, mas permanece fiel."],
+      ["Jesus Carrega a Cruz", "Jesus caminha com a cruz por amor a nós."],
+      ["A Crucificação e Morte de Jesus", "Contemple o amor de Jesus, que entrega sua vida."]
+    ],
+    gloriosos: [
+      ["A Ressurreição de Jesus", "Jesus vence a morte e nos dá esperança."],
+      ["A Ascensão de Jesus", "Jesus retorna ao Pai."],
+      ["A Vinda do Espírito Santo", "O Espírito Santo fortalece os discípulos."],
+      ["A Assunção de Maria", "Maria é elevada ao Céu."],
+      ["A Coroação de Maria", "Maria é contemplada como Rainha do Céu e da Terra."]
+    ]
+  };
+
+  const oracoes = {
+    sinal: "Em nome do Pai, e do Filho, e do Espírito Santo. Amém.",
+    credo: "Creio em Deus Pai todo-poderoso, criador do céu e da terra. E em Jesus Cristo, seu único Filho, nosso Senhor, que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria; padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos céus; está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo, na santa Igreja Católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne e na vida eterna. Amém.",
+    pai: "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.",
+    ave: "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora de nossa morte. Amém.",
+    gloria: "Glória ao Pai, ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.",
+    fatima: "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o Céu e socorrei principalmente as que mais precisarem.",
+    salve: "Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos os degredados filhos de Eva. A vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei; e depois deste desterro, mostrai-nos Jesus, bendito fruto do vosso ventre. Ó clemente, ó piedosa, ó doce sempre Virgem Maria. Rogai por nós, Santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Amém."
+  };
+
+  const contas = document.getElementById("contasRosario");
+  const titulo = document.getElementById("tituloOracao");
+  const texto = document.getElementById("textoOracao");
+  const etapa = document.getElementById("etapaTerco");
+  const meditacao = document.getElementById("meditacaoTerco");
+  const progresso = document.getElementById("progressoRosario");
+  const seletor = document.getElementById("misterioEscolhido");
+  const avancar = document.getElementById("avancarTerco");
+  const voltar = document.getElementById("voltarTerco");
+  const reiniciar = document.getElementById("reiniciarTerco");
+
+  if (!contas || !titulo || !texto || !seletor) return;
+
+  const chave = "viaSanctaProgressoTerco";
+  let passos = [];
+  let indice = 0;
+  let indicesDasAveMarias = [];
+
+  function adicionarPasso(nome, conteudo, categoria, meditacaoTexto = "") {
+    passos.push({
+      nome,
+      conteudo,
+      categoria,
+      meditacao: meditacaoTexto
+    });
+  }
+
+  function montarTerco() {
+    passos = [];
+    indicesDasAveMarias = [];
+
+    adicionarPasso("Sinal da Cruz", oracoes.sinal, "PREPARAÇÃO");
+    adicionarPasso("Creio", oracoes.credo, "PREPARAÇÃO");
+    adicionarPasso("Pai-Nosso", oracoes.pai, "PREPARAÇÃO");
+
+    for (let i = 1; i <= 3; i++) {
+      adicionarPasso(
+        "Ave-Maria " + i + " de 3",
+        oracoes.ave,
+        "ORAÇÕES INICIAIS",
+        "Pela fé, esperança e caridade."
+      );
+    }
+
+    adicionarPasso("Glória ao Pai", oracoes.gloria, "ORAÇÕES INICIAIS");
+
+    const lista = misterios[seletor.value];
+
+    lista.forEach((misterio, numero) => {
+      const numeroMisterio = numero + 1;
+
+      adicionarPasso(
+        " " + numeroMisterio + "º Mistério: " + misterio[0],
+        "Contemple este mistério em silêncio e apresente suas intenções a Deus.",
+        "MISTÉRIO " + numeroMisterio,
+        misterio[1]
+      );
+
+      adicionarPasso(
+        "Pai-Nosso",
+        oracoes.pai,
+        "MISTÉRIO " + numeroMisterio
+      );
+
+      for (let i = 1; i <= 10; i++) {
+        indicesDasAveMarias.push(passos.length);
+        adicionarPasso(
+          "Ave-Maria " + i + " de 10",
+          oracoes.ave,
+          "MISTÉRIO " + numeroMisterio
+        );
+      }
+
+      adicionarPasso(
+        "Glória ao Pai",
+        oracoes.gloria,
+        "MISTÉRIO " + numeroMisterio
+      );
+
+      adicionarPasso(
+        "Ó meu Jesus",
+        oracoes.fatima,
+        "ORAÇÃO DE FÁTIMA"
+      );
+    });
+
+    adicionarPasso("Salve-Rainha", oracoes.salve, "ORAÇÃO FINAL");
+    adicionarPasso("Sinal da Cruz", oracoes.sinal, "FINALIZAÇÃO");
+  }
+
+  function salvarProgresso() {
+    localStorage.setItem(chave, JSON.stringify({
+      misterio: seletor.value,
+      indice: indice
+    }));
+  }
+
+  function desenharContas() {
+    contas.innerHTML = "";
+
+    for (let i = 0; i < 50; i++) {
+      const conta = document.createElement("button");
+      conta.type = "button";
+      conta.className = "conta";
+      conta.setAttribute("aria-label", "Ave-Maria " + (i + 1));
+
+      const passoRelacionado = indicesDasAveMarias[i];
+
+      if (indice > passoRelacionado) {
+        conta.classList.add("concluida");
+      }
+
+      if (indice === passoRelacionado) {
+        conta.classList.add("ativa");
+      }
+
+      conta.addEventListener("click", () => {
+        indice = passoRelacionado;
+        mostrarPasso();
+      });
+
+      contas.appendChild(conta);
+    }
+  }
+
+  function mostrarPasso() {
+    const atual = passos[indice];
+
+    titulo.textContent = atual.nome;
+    texto.textContent = atual.conteudo;
+    etapa.textContent = atual.categoria;
+    meditacao.textContent = atual.meditacao;
+
+    voltar.disabled = indice === 0;
+    avancar.textContent =
+      indice === passos.length - 1 ? "Concluir" : "Avançar";
+
+    const total = indicesDasAveMarias.length;
+    const concluidas = indicesDasAveMarias.filter(
+      numero => numero < indice
+    ).length;
+
+    progresso.textContent =
+      "Ave-Marias: " + concluidas + " de " + total;
+
+    desenharContas();
+    salvarProgresso();
+  }
+
+  avancar.addEventListener("click", () => {
+    if (indice < passos.length - 1) {
+      indice++;
+      mostrarPasso();
+    } else {
+      titulo.textContent = "Terço concluído!";
+      texto.textContent = "Que Deus abençoe sua oração. Amém!";
+      etapa.textContent = "ORAÇÃO CONCLUÍDA";
+      meditacao.textContent = "";
+      avancar.textContent = "Recomeçar";
+      localStorage.removeItem(chave);
+    }
+
+    if (indice === passos.length - 1 &&
+        avancar.textContent === "Recomeçar") {
+      return;
+    }
+  });
+
+  voltar.addEventListener("click", () => {
+    if (indice > 0) {
+      indice--;
+      mostrarPasso();
+    }
+  });
+
+  reiniciar.addEventListener("click", () => {
+    indice = 0;
+    montarTerco();
+    mostrarPasso();
+  });
+
+  seletor.addEventListener("change", () => {
+    indice = 0;
+    montarTerco();
+    mostrarPasso();
+  });
+
+  montarTerco();
+
+  try {
+    const salvo = JSON.parse(localStorage.getItem(chave));
+
+    if (salvo && salvo.misterio === seletor.value &&
+        Number.isInteger(salvo.indice) &&
+        salvo.indice >= 0 && salvo.indice < passos.length) {
+      indice = salvo.indice;
+    }
+  } catch (erro) {
+    indice = 0;
+  }
+
+  mostrarPasso();
+})();
+</script>
+
+<script>
+(async function conectarLiturgia() {
+  const $ = id => document.getElementById(id);
+
+  const aviso = $("avisoLiturgia");
+  const botao = $("concluirLiturgia");
+
+  if (!aviso || !botao) return;
+
+  const hoje = new Date();
+  const dia = String(hoje.getDate()).padStart(2, "0");
+  const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+  const ano = hoje.getFullYear();
+
+  const chave = "viaSanctaLiturgiaLida_" + ano + mes + dia;
+
+  $("dataLiturgia").textContent =
+    hoje.toLocaleDateString("pt-BR", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+
+  function mostrarLeitura(idReferencia, idTexto, lista) {
+    const referencia = $(idReferencia);
+    const texto = $(idTexto);
+
+    if (!Array.isArray(lista) || lista.length === 0) {
+      referencia.textContent = "Não disponível nesta celebração";
+      texto.textContent = "Não há leitura cadastrada nesta seção.";
+      return;
+    }
+
+    referencia.textContent = lista
+      .map(item => item.referencia || item.titulo || "")
+      .filter(Boolean)
+      .join(" / ");
+
+    texto.textContent = lista.map(item => {
+      const partes = [];
+
+      if (item.titulo) partes.push(item.titulo);
+      if (item.refrao) partes.push("Refrão: " + item.refrao);
+      if (item.texto) partes.push(item.texto);
+
+      return partes.join("\n\n");
+    }).join("\n\n────────────\n\n");
+  }
+
+  function atualizarBotao() {
+    const lida = localStorage.getItem(chave) === "sim";
+
+    botao.textContent = lida
+      ? "✓ Leitura concluída"
+      : "Marcar como lida";
+
+    botao.classList.toggle("liturgia-concluida", lida);
+  }
+
+  botao.addEventListener("click", () => {
+    const lida = localStorage.getItem(chave) === "sim";
+
+    if (lida) {
+      localStorage.removeItem(chave);
+    } else {
+      localStorage.setItem(chave, "sim");
+    }
+
+    atualizarBotao();
+  });
+
+  atualizarBotao();
+
+  try {
+    aviso.querySelector("p").textContent =
+      "Buscando as leituras da celebração...";
+
+    const url =
+      "https://liturgia.up.railway.app/v2/?" +
+      "dia=" + dia +
+      "&mes=" + mes +
+      "&ano=" + ano;
+
+    const resposta = await fetch(url);
+
+    if (!resposta.ok) {
+      throw new Error("Não foi possível consultar a liturgia.");
+    }
+
+    const dados = await resposta.json();
+
+    if (!dados.leituras) {
+      throw new Error("A resposta não contém as leituras.");
+    }
+
+    $("dataLiturgia").textContent =
+      dados.data || $("dataLiturgia").textContent;
+
+    $("corLiturgia").textContent =
+      dados.liturgia
+        ? dados.liturgia + " · " + (dados.cor || "")
+        : dados.cor || "Celebração do dia";
+
+    mostrarLeitura(
+      "referenciaPrimeira",
+      "textoPrimeira",
+      dados.leituras.primeiraLeitura
+    );
+
+    mostrarLeitura(
+      "referenciaSalmo",
+      "textoSalmo",
+      dados.leituras.salmo
+    );
+
+    mostrarLeitura(
+      "referenciaSegunda",
+      "textoSegunda",
+      dados.leituras.segundaLeitura
+    );
+
+    mostrarLeitura(
+      "referenciaEvangelho",
+      "textoEvangelho",
+      dados.leituras.evangelho
+    );
+
+    aviso.querySelector("p").textContent =
+      "Liturgia carregada. Acompanhe as leituras e reserve um momento para a Palavra de Deus.";
+
+  } catch (erro) {
+    console.error("Erro na Liturgia:", erro);
+
+    aviso.querySelector("p").textContent =
+      "Não conseguimos carregar as leituras agora. Verifique sua conexão ou consulte a fonte original.";
+
+    const link = document.createElement("a");
+    link.href = "https://liturgia.up.railway.app/v2/";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Consultar liturgia original";
+    link.style.color = "#c5a5f5";
+    link.style.display = "inline-block";
+    link.style.marginTop = "8px";
+
+    aviso.appendChild(link);
+  }
+})();
+</script>
+
+<script>
+async function carregarSantoDoDia() {
+  const carregando = document.getElementById("santoCarregando");
+  const conteudo = document.getElementById("santoConteudo");
+  const erro = document.getElementById("santoErro");
+
+  try {
+    // Data local do computador
+    const hoje = new Date();
+    const ano = hoje.getFullYear();
+    const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoje.getDate()).padStart(2, "0");
+
+    const dataISO = `${ano}-${mes}-${dia}`;
+
+    // Calendário litúrgico do Brasil
+    const calendarioUrl =
+      `https://cdn.jsdelivr.net/gh/igorlaguiar/ambo-liturgical-calendars@v1/data/v1/ordinary/brazil/${ano}/${dataISO}.json`;
+
+    const resposta = await fetch(calendarioUrl);
+
+    if (!resposta.ok) {
+      throw new Error("Calendário indisponível.");
+    }
+
+    const dados = await resposta.json();
+
+    // Prioriza uma memória facultativa de santo
+    const alternativas = dados.alternatives || [];
+
+    const memoria =
+      alternativas.find(item =>
+        item.rank?.code?.includes("memorial") &&
+        (item.title?.["pt-BR"] || item.title?.pt)
+      ) ||
+      alternativas.find(item =>
+        item.title?.["pt-BR"] || item.title?.pt
+      );
+
+    const celebracao = memoria || dados.celebration;
+
+    const nome =
+      celebracao?.title?.["pt-BR"] ||
+      celebracao?.title?.pt ||
+      "Celebração do dia";
+
+    document.getElementById("dataSanto").textContent =
+      hoje.toLocaleDateString("pt-BR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+
+    document.getElementById("nomeSanto").textContent = nome;
+
+    // Reflexão e oração sugeridas pelo Via Sancta
+    document.getElementById("reflexaoSanto").textContent =
+      `A celebração de ${nome} nos convida a conhecer seu testemunho e refletir sobre como viver o Evangelho no nosso cotidiano.`;
+
+    document.getElementById("oracaoSanto").textContent =
+      `Senhor, ajuda-nos a aprender com o testemunho de ${nome} e a viver com fidelidade os ensinamentos de Jesus. Amém.`;
+
+    // Buscar biografia e imagem na Wikipédia em português
+ 
+    // Nome correto para pesquisar a biografia
+    let nomeBusca = nome;
+
+    if (nome.toLowerCase().includes("joão diego")) {
+      nomeBusca = "Juan Diego Cuauhtlatoatzin";
+    }
+
+    const imagem = document.getElementById("imagemSanto");
+    const historia = document.getElementById("historiaSanto");
+    const fonte = document.getElementById("fonteSanto");
+
+    imagem.style.display = "none";
+
+    try {
+      // Buscar biografia pelo título correto
+      const parametrosWiki = new URLSearchParams({
+        action: "query",
+        format: "json",
+        origin: "*",
+        prop: "extracts",
+        titles: nomeBusca,
+        redirects: "1",
+        exintro: "1",
+        explaintext: "1"
+      });
+
+      const respostaWiki = await fetch(
+        "https://pt.wikipedia.org/w/api.php?" + parametrosWiki
+      );
+
+      if (!respostaWiki.ok) throw new Error("Erro na Wikipédia");
+
+      const dadosWiki = await respostaWiki.json();
+      const paginas = Object.values(dadosWiki.query?.pages || {});
+      const pagina = paginas.find(p => p.extract);
+
+      if (pagina) {
+        const texto = pagina.extract.trim();
+        const frases = texto.match(/[^.!?]+[.!?]+/g) || [];
+
+        historia.textContent = frases.length
+          ? frases.slice(0, 5).join(" ").trim()
+          : texto.substring(0, 700);
+
+        fonte.href = `https://pt.wikipedia.org/?curid=${pagina.pageid}`;
+        fonte.textContent = "Fonte da história: Wikipédia";
+        fonte.hidden = false;
+      } else {
+        historia.textContent = "Biografia não encontrada.";
+      }
+
+      // Buscar imagem no Wikimedia Commons
+      const parametrosImagem = new URLSearchParams({
+        action: "query",
+        format: "json",
+        origin: "*",
+        generator: "search",
+        gsrsearch: nomeBusca,
+        gsrnamespace: "6",
+        gsrlimit: "10",
+        prop: "imageinfo",
+        iiprop: "url",
+        iiurlwidth: "800"
+      });
+
+      const respostaImagem = await fetch(
+        "https://commons.wikimedia.org/w/api.php?" +
+        parametrosImagem
+      );
+
+      if (!respostaImagem.ok) throw new Error("Erro nas imagens");
+
+      const dadosImagem = await respostaImagem.json();
+      const arquivos = Object.values(
+        dadosImagem.query?.pages || {}
+      );
+
+      const arquivo = arquivos.find(
+        item => item.imageinfo?.[0]?.thumburl
+      );
+
+      if (arquivo) {
+        imagem.src = arquivo.imageinfo[0].thumburl;
+        imagem.alt = "Imagem de " + nomeBusca;
+        imagem.style.display = "block";
+      }
+
+    } catch (erroBusca) {
+      console.warn("Erro ao buscar conteúdo:", erroBusca);
+      historia.textContent =
+        "Não foi possível carregar a biografia neste momento.";
+    }
+
+    if (fonte.hidden) {
+      fonte.href = calendarioUrl;
+      fonte.textContent = "Fonte do calendário litúrgico";
+      fonte.hidden = false;
+    }
+
+    carregando.hidden = true;
+    conteudo.hidden = false;
+
+  } catch (e) {
+    console.error("Erro ao carregar Santo do Dia:", e);
+    carregando.hidden = true;
+    erro.hidden = false;
+  }
+}
+async function consultarHistoricoSantos() {
+  const data = document.getElementById("dataHistorico").value;
+  const resultado = document.getElementById("historicoResultado");
+  const nome = document.getElementById("historicoNome");
+  const mensagem = document.getElementById("historicoMensagem");
+
+  if (!data) {
+    alert("Escolha uma data primeiro.");
+    return;
+  }
+
+  const partes = data.split("-");
+  const ano = partes[0];
+  const mes = partes[1];
+  const dia = partes[2];
+
+  const url = `https://cdn.jsdelivr.net/gh/igorlaguiar/ambo-liturgical-calendars@v1/data/v1/ordinary/brazil/${ano}/${data}.json`;
+
+  try {
+    mensagem.textContent = "Procurando celebrações...";
+    resultado.hidden = false;
+
+    const resposta = await fetch(url);
+
+    if (!resposta.ok) {
+      throw new Error("Data indisponível");
+    }
+
+    const dados = await resposta.json();
+
+    const alternativas = dados.alternatives || [];
+    const memoria = alternativas.find(item =>
+      item.rank?.code?.includes("memorial")
+    );
+
+    const celebracao = memoria || dados.celebration;
+
+    const titulo =
+      celebracao?.title?.["pt-BR"] ||
+      celebracao?.title?.pt ||
+      "Celebração não encontrada";
+
+    nome.textContent = titulo;
+    mensagem.textContent =
+      `Celebração litúrgica de ${dia}/${mes}/${ano}.`;
+
+  } catch (erro) {
+    nome.textContent = "Não encontramos essa data.";
+    mensagem.textContent =
+      "Verifique a data ou tente consultar outro dia.";
+  }
+}
+
+document.getElementById("buscarHistorico").addEventListener(
+  "click",
+  consultarHistoricoSantos
+);
+
+// SISTEMA DE CATEGORIAS DE ORAÇÕES
+const botoesOracao = document.querySelectorAll(".prayer-category");
+const gruposOracao = document.querySelectorAll(".prayer-group");
+
+botoesOracao.forEach(botao => {
+  botao.addEventListener("click", () => {
+    const categoria = botao.dataset.category;
+
+    botoesOracao.forEach(item => {
+      item.classList.toggle("active", item === botao);
+    });
+
+    gruposOracao.forEach(grupo => {
+      grupo.hidden = grupo.dataset.group !== categoria;
+    });
+  });
+});
+
+carregarSantoDoDia();
+</script>
+
+</body>
+</html>
