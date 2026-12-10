@@ -2544,7 +2544,8 @@ accountModal.addEventListener("click", (event) => {
     GoogleAuthProvider,
     signInWithPopup,
     onAuthStateChanged,
-    signOut
+    signOut,
+    signInWithEmailAndPassword
   } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
   const firebaseConfig = {
@@ -2607,6 +2608,35 @@ onAuthStateChanged(auth, (user) => {
   }
 });
   
+// LOGIN COM E-MAIL E SENHA
+const submitLogin = document.getElementById("submitLogin");
+
+submitLogin.addEventListener("click", async () => {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  if (!email || !password) {
+    alert("Preencha seu e-mail e sua senha.");
+    return;
+  }
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+
+    alert("Login realizado com sucesso!");
+    document.getElementById("loginModal").style.display = "none";
+    document.getElementById("accountModal").style.display = "none";
+
+  } catch (error) {
+    if (error.code === "auth/invalid-credential") {
+      alert("E-mail ou senha incorretos.");
+    } else {
+      alert("Não foi possível entrar. Tente novamente.");
+      console.error(error);
+    }
+  }
+});
+
   // LOGIN COM GOOGLE
 const googleLoginButton = document.getElementById("googleLoginButton");
 const googleProvider = new GoogleAuthProvider();
