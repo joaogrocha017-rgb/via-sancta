@@ -1126,6 +1126,57 @@ footer {
   transform: scale(0.97);
 }
 
+.prayer-favorite-button {
+  background: linear-gradient(135deg, #9b754b, #c49a65);
+  color: white;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.prayer-favorite-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.prayer-favorite-button:active {
+  transform: scale(0.97);
+}
+
+.favorite-prayer-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 18px;
+  margin-top: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(196, 154, 101, 0.2);
+}
+
+.favorite-prayer-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.favorite-prayer-content h3 {
+  margin: 0 0 10px;
+  color: #c49a65;
+  font-size: 17px;
+}
+
+.favorite-prayer-content p {
+  margin: 0;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  opacity: 0.9;
+}
+
 </style>
 </head>
 
@@ -1466,6 +1517,7 @@ footer {
     <button class="prayer-category" data-category="maria">✿ Nossa Senhora</button>
     <button class="prayer-category" data-category="santos">✦ Aos santos</button>
     <button class="prayer-category" data-category="momentos">☼ Manhã e noite</button>
+    <button class="prayer-category" data-category="especiais">✧ Momentos especiais</button>
   </div>
 
   <div id="listaOracoes">
@@ -1474,37 +1526,181 @@ footer {
       <div class="card">
         <h2>Orações tradicionais</h2>
 
-        <div class="prayer-box"><strong>Sinal da Cruz</strong><p>Em nome do Pai, do Filho e do Espírito Santo. Amém.</p></div>
+        <div class="prayer-box">
+  <strong>Sinal da Cruz</strong>
+  <button class="prayer-favorite-button" data-prayer="Sinal da Cruz">♡ Favoritar</button>
+  <p>Em nome do Pai, do Filho e do Espírito Santo. Amém.</p>
+</div>
 
-        <div class="prayer-box"><strong>Pai-Nosso</strong><p>Pai nosso que estais nos céus, santificado seja o vosso nome. Venha a nós o vosso Reino. Seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje. Perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido. E não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.</p></div>
+<div class="prayer-box">
+  <strong>Pai-Nosso</strong>
+  <button class="prayer-favorite-button" data-prayer="Pai-Nosso">♡ Favoritar</button>
+  <p>Pai nosso que estais nos céus, santificado seja o vosso nome. Venha a nós o vosso Reino. Seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje. Perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido. E não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.</p>
+</div>
 
-        <div class="prayer-box"><strong>Ave-Maria</strong><p>Ave Maria, cheia de graça, o Senhor é convosco. Bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora de nossa morte. Amém.</p></div>
+<div class="prayer-box">
+  <strong>Ave-Maria</strong>
+  <button class="prayer-favorite-button" data-prayer="Ave-Maria">♡ Favoritar</button>
+  <p>Ave Maria, cheia de graça, o Senhor é convosco. Bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora de nossa morte. Amém.</p>
+</div>
 
-        <div class="prayer-box"><strong>Glória ao Pai</strong><p>Glória ao Pai, ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.</p></div>
+<div class="prayer-box">
+  <strong>Glória ao Pai</strong>
+  <button class="prayer-favorite-button" data-prayer="Glória ao Pai">♡ Favoritar</button>
+  <p>Glória ao Pai, ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.</p>
+</div>
+
+<div class="prayer-box">
+  <strong>Credo</strong>
+  <button class="prayer-favorite-button" data-prayer="Credo">♡ Favoritar</button>
+  <p>Creio em Deus Pai todo-poderoso, criador do céu e da terra. E em Jesus Cristo, seu único Filho, nosso Senhor, que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria; padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos céus; está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo, na santa Igreja Católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne e na vida eterna. Amém.</p>
+</div>
+
+<div class="prayer-box">
+  <strong>Santo Anjo</strong>
+  <button class="prayer-favorite-button" data-prayer="Santo Anjo">♡ Favoritar</button>
+  <p>Santo Anjo do Senhor, meu zeloso guardador, se a ti me confiou a piedade divina, sempre me rege, guarda, governa e ilumina. Amém.</p>
+</div>
+
+<div class="prayer-box">
+  <strong>Ato de Contrição</strong>
+  <button class="prayer-favorite-button" data-prayer="Ato de Contrição">♡ Favoritar</button>
+  <p>Meu Deus, porque sois infinitamente bom e vos amo de todo o meu coração, pesa-me de vos ter ofendido. Com o auxílio da vossa graça, proponho firmemente não mais pecar e evitar as ocasiões de pecado. Amém.</p>
+</div>
+
+<div class="prayer-box">
+  <strong>Oração ao Espírito Santo</strong>
+  <button class="prayer-favorite-button" data-prayer="Oração ao Espírito Santo">♡ Favoritar</button>
+  <p>Vinde, Espírito Santo, enchei os corações dos vossos fiéis e acendei neles o fogo do vosso amor. Enviai o vosso Espírito e tudo será criado, e renovareis a face da terra. Amém.</p>
+</div>
       </div>
     </div>
 
     <div class="prayer-group" data-group="maria" hidden>
-      <div class="card">
-        <h2>Orações a Nossa Senhora</h2>
-        <div class="prayer-box"><strong>Salve-Rainha</strong><p>Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva. A vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei. E depois deste desterro, mostrai-nos Jesus, bendito fruto do vosso ventre. Ó clemente, ó piedosa, ó doce sempre Virgem Maria. Rogai por nós, Santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Amém.</p></div>
-      </div>
+  <div class="card">
+    <h2>Orações a Nossa Senhora</h2>
+
+    <div class="prayer-box">
+      <strong>Salve-Rainha</strong>
+      <button class="prayer-favorite-button" data-prayer="Salve-Rainha">♡ Favoritar</button>
+      <p>Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva. A vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei. E depois deste desterro, mostrai-nos Jesus, bendito fruto do vosso ventre. Ó clemente, ó piedosa, ó doce sempre Virgem Maria. Rogai por nós, Santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Amém.</p>
     </div>
 
-    <div class="prayer-group" data-group="santos" hidden>
-      <div class="card">
-        <h2>Orações aos santos</h2>
-        <div class="prayer-box"><strong>Oração a São Miguel Arcanjo</strong><p>São Miguel Arcanjo, defendei-nos no combate, sede nosso refúgio contra as maldades e ciladas do demônio. Ordene-lhe Deus, instantemente o pedimos. E vós, príncipe da milícia celeste, pelo poder divino, precipitai no inferno a Satanás e aos outros espíritos malignos que andam pelo mundo para perder as almas. Amém.</p></div>
-      </div>
+    <div class="prayer-box">
+  <strong>Consagração a Nossa Senhora</strong>
+  <button class="prayer-favorite-button" data-prayer="Consagração a Nossa Senhora">♡ Favoritar</button>
+  <p>Ó Senhora minha, ó minha Mãe, eu me ofereço todo a vós. E, em prova da minha devoção para convosco, vos consagro neste dia os meus olhos, os meus ouvidos, a minha boca, o meu coração e inteiramente todo o meu ser. E porque assim sou vosso, ó incomparável Mãe, guardai-me e defendei-me como filho e propriedade vossa. Amém.</p>
+</div>
+
+<div class="prayer-box">
+  <strong>Angelus</strong>
+  <button class="prayer-favorite-button" data-prayer="Angelus">♡ Favoritar</button>
+  <p>O Anjo do Senhor anunciou a Maria. E Ela concebeu do Espírito Santo. Ave-Maria... Eis aqui a serva do Senhor. Faça-se em mim segundo a vossa palavra. Ave-Maria... E o Verbo se fez carne. E habitou entre nós. Ave-Maria... Rogai por nós, Santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Oremos: Infundi, Senhor, como vos pedimos, a vossa graça em nossas almas, para que nós, que pela anunciação do Anjo conhecemos a encarnação de Jesus Cristo, vosso Filho, cheguemos por sua paixão e cruz à glória da ressurreição. Pelo mesmo Cristo, Senhor nosso. Amém.</p>
+</div>
+
+<div class="prayer-box">
+  <strong>Lembrai-vos (Memorare)</strong>
+  <button class="prayer-favorite-button" data-prayer="Lembrai-vos (Memorare)">♡ Favoritar</button>
+  <p>Lembrai-vos, ó piíssima Virgem Maria, que nunca se ouviu dizer que algum daqueles que têm recorrido à vossa proteção, implorado a vossa assistência e reclamado o vosso socorro, fosse por vós desamparado. Animado eu, pois, de igual confiança, a vós, Virgem entre todas singular, como a Mãe recorro, de vós me valho e, gemendo sob o peso dos meus pecados, me prostro a vossos pés. Não rejeiteis as minhas súplicas, ó Mãe do Verbo de Deus humanado, mas dignai-vos de as ouvir propícia e de me alcançar o que vos rogo. Amém.</p>
+</div>
+  </div>
+</div>
+
+<div class="prayer-group" data-group="santos" hidden>
+  <div class="card">
+    <h2>Orações aos santos</h2>
+
+    <div class="prayer-box">
+      <strong>Oração a São Miguel Arcanjo</strong>
+      <button class="prayer-favorite-button" data-prayer="Oração a São Miguel Arcanjo">♡ Favoritar</button>
+      <p>São Miguel Arcanjo, defendei-nos no combate, sede nosso refúgio contra as maldades e ciladas do demônio. Ordene-lhe Deus, instantemente o pedimos. E vós, príncipe da milícia celeste, pelo poder divino, precipitai no inferno a Satanás e aos outros espíritos malignos que andam pelo mundo para perder as almas. Amém.</p>
     </div>
 
-    <div class="prayer-group" data-group="momentos" hidden>
-      <div class="card">
-        <h2>Orações para cada momento</h2>
-        <div class="prayer-box"><strong>Oração da manhã</strong><p>Senhor, agradeço por este novo dia. Guia meus passos, ilumina minhas escolhas e ajuda-me a viver com amor, fé e esperança. Amém.</p></div>
-        <div class="prayer-box"><strong>Oração da noite</strong><p>Senhor, obrigado por mais este dia. Perdoa minhas faltas, abençoa minha família e concede-me uma noite tranquila. Que eu possa acordar amanhã com o coração renovado. Amém.</p></div>
-      </div>
+    <div class="prayer-box">
+  <strong>Oração a São José</strong>
+  <button class="prayer-favorite-button" data-prayer="Oração a São José">♡ Favoritar</button>
+  <p>Ó glorioso São José, esposo de Maria e pai adotivo de Jesus, protegei nossas famílias, nossas casas e nosso trabalho. Ensinai-nos a viver com humildade, fidelidade e confiança em Deus. Intercedei por nós junto a Jesus. Amém.</p>
+</div>
+
+<div class="prayer-box">
+  <strong>Oração a São Carlo Acutis</strong>
+  <button class="prayer-favorite-button" data-prayer="Oração a São Carlo Acutis">♡ Favoritar</button>
+  <p>São Carlo Acutis, jovem amigo de Jesus e apaixonado pela Eucaristia, ajudai-nos a colocar Deus em primeiro lugar em nossa vida. Ensinai-nos a usar nossos talentos para o bem, a viver a fé com alegria e a reconhecer Jesus presente na Eucaristia. Intercedei por nós. Amém.</p>
+</div>
+
+<div class="prayer-box">
+  <strong>Oração a São Francisco de Assis</strong>
+  <button class="prayer-favorite-button" data-prayer="Oração a São Francisco de Assis">♡ Favoritar</button>
+  <p>São Francisco de Assis, ensinai-nos a viver na simplicidade, na humildade e no amor a todas as criaturas. Ajudai-nos a ser instrumentos de paz e a seguir os passos de Jesus com alegria. Intercedei por nós. Amém.</p>
+</div>
+
+<div class="prayer-box">
+  <strong>Oração a Santa Rita de Cássia</strong>
+  <button class="prayer-favorite-button" data-prayer="Oração a Santa Rita de Cássia">♡ Favoritar</button>
+  <p>Santa Rita de Cássia, exemplo de fé, paciência e confiança em Deus, intercedei por nós em nossas dificuldades. Ajudai-nos a permanecer firmes na esperança e a viver sempre no amor de Cristo. Amém.</p>
+</div>
+  </div>
+</div>
+
+<div class="prayer-group" data-group="momentos" hidden>
+  <div class="card">
+    <h2>Orações para cada momento</h2>
+
+    <div class="prayer-box">
+      <strong>Oração da manhã</strong>
+      <button class="prayer-favorite-button" data-prayer="Oração da manhã">♡ Favoritar</button>
+      <p>Senhor, agradeço por este novo dia. Guia meus passos, ilumina minhas escolhas e ajuda-me a viver com amor, fé e esperança. Amém.</p>
     </div>
+
+    <div class="prayer-box">
+      <strong>Oração da noite</strong>
+      <button class="prayer-favorite-button" data-prayer="Oração da noite">♡ Favoritar</button>
+      <p>Senhor, obrigado por mais este dia. Perdoa minhas faltas, abençoa minha família e concede-me uma noite tranquila. Que eu possa acordar amanhã com o coração renovado. Amém.</p>
+    </div>
+
+    <div class="prayer-box">
+  <strong>Oferecimento do dia</strong>
+  <button class="prayer-favorite-button" data-prayer="Oferecimento do dia">♡ Favoritar</button>
+  <p>Meu Deus, eu vos ofereço todas as minhas ações, pensamentos e palavras deste dia. Que tudo seja feito para a vossa maior glória e em união com Jesus Cristo. Amém.</p>
+</div>
+
+<div class="prayer-box">
+  <strong>Oração antes de dormir</strong>
+  <button class="prayer-favorite-button" data-prayer="Oração antes de dormir">♡ Favoritar</button>
+  <p>Senhor, entrego a vós este momento de descanso. Abençoai minha família, guardai nosso lar e renovai minhas forças para o novo dia. Que eu descanse em vossa paz. Amém.</p>
+</div>
+
+<div class="prayer-box">
+  <strong>Agradecimento pelo dia</strong>
+  <button class="prayer-favorite-button" data-prayer="Agradecimento pelo dia">♡ Favoritar</button>
+  <p>Senhor, obrigado por tudo o que vivi hoje, pelas alegrias, pelos aprendizados e pelas pessoas que colocastes em meu caminho. Ajudai-me a reconhecer vossas bênçãos em cada momento. Amém.</p>
+</div>
+  </div>
+</div>
+
+<div class="prayer-group" data-group="especiais" hidden>
+  <div class="card">
+    <h2>Orações para momentos especiais</h2>
+
+    <div class="prayer-box">
+      <strong>Oração antes dos estudos</strong>
+      <button class="prayer-favorite-button" data-prayer="Oração antes dos estudos">♡ Favoritar</button>
+      <p>Senhor, iluminai minha inteligência e meu coração. Ajudai-me a aprender com dedicação, compreender o que estudo e usar meus conhecimentos para fazer o bem. Amém.</p>
+    </div>
+
+    <div class="prayer-box">
+      <strong>Oração pela família</strong>
+      <button class="prayer-favorite-button" data-prayer="Oração pela família">♡ Favoritar</button>
+      <p>Senhor, abençoai minha família. Que em nosso lar nunca faltem amor, respeito, união e fé. Acompanhai cada um de nós e ensinai-nos a cuidar uns dos outros. Amém.</p>
+    </div>
+
+    <div class="prayer-box">
+      <strong>Oração nos momentos difíceis</strong>
+      <button class="prayer-favorite-button" data-prayer="Oração nos momentos difíceis">♡ Favoritar</button>
+      <p>Senhor Jesus, permanecei comigo nos momentos difíceis. Dai-me força para enfrentar os desafios, sabedoria para tomar decisões e esperança para continuar confiando em vós. Amém.</p>
+    </div>
+  </div>
+</div>
 
   </div>
 </section>
@@ -2843,7 +3039,22 @@ botaoFavoritar.addEventListener("click", async () => {
   }
 
   try {
-    await addDoc(
+  const favoritosExistentes = await getDocs(
+    collection(db, "users", user.uid, "favoritos")
+  );
+
+  const jaExiste = favoritosExistentes.docs.some(documento =>
+    documento.data().tipo === "santo" &&
+    documento.data().nome === window.santoAtual.nome
+  );
+
+  if (jaExiste) {
+    botaoFavoritar.textContent = "♥ Favoritado";
+    alert("Esse santo já está nos seus favoritos!");
+    return;
+  }
+
+  await addDoc(
       collection(db, "users", user.uid, "favoritos"),
       {
         nome: window.santoAtual.nome,
@@ -2853,6 +3064,13 @@ botaoFavoritar.addEventListener("click", async () => {
       }
     );
 
+    window.santosFavoritosNomes = window.santosFavoritosNomes || [];
+
+if (!window.santosFavoritosNomes.includes(window.santoAtual.nome)) {
+  window.santosFavoritosNomes.push(window.santoAtual.nome);
+}
+
+botaoFavoritar.textContent = "♥ Favoritado";
     alert("Santo adicionado aos favoritos!");
 
   } catch (error) {
@@ -2861,9 +3079,56 @@ botaoFavoritar.addEventListener("click", async () => {
   }
 });
 
-// MOSTRAR SANTOS FAVORITOS
+// FAVORITAR ORAÇÕES
+document.querySelectorAll(".prayer-favorite-button").forEach(botao => {
+  botao.addEventListener("click", async () => {
+    const user = auth.currentUser;
+
+    if (!user) {
+      alert("Entre na sua conta para favoritar orações.");
+      return;
+    }
+
+    const nomeOracao = botao.dataset.prayer;
+
+    try {
+      const favoritosRef = collection(db, "users", user.uid, "favoritos");
+      const favoritosExistentes = await getDocs(favoritosRef);
+
+      const jaExiste = favoritosExistentes.docs.some(documento =>
+        documento.data().tipo === "oracao" &&
+        documento.data().nome === nomeOracao
+      );
+
+      if (jaExiste) {
+        botao.textContent = "♥ Favoritado";
+        alert("Essa oração já está nos seus favoritos!");
+        return;
+      }
+
+      const texto = botao.parentElement.querySelector("p")?.textContent || "";
+
+      await addDoc(favoritosRef, {
+        nome: nomeOracao,
+        texto: texto,
+        tipo: "oracao",
+        criadoEm: new Date()
+      });
+
+      botao.textContent = "♥ Favoritado";
+      alert("Oração adicionada aos favoritos!");
+
+    } catch (error) {
+      console.error(error);
+      alert("Não foi possível favoritar a oração.");
+    }
+  });
+});
+
+// MOSTRAR SANTOS E ORAÇÕES FAVORITOS
 function carregarFavoritos(user) {
-  const lista = document.getElementById("listaSantosFavoritos");
+  const listaSantos = document.getElementById("listaSantosFavoritos");
+  const listaOracoes = document.getElementById("listaOracoesFavoritas");
 
   if (pararDeOuvirFavoritos) {
     pararDeOuvirFavoritos();
@@ -2871,79 +3136,135 @@ function carregarFavoritos(user) {
   }
 
   if (!user) {
-    lista.innerHTML = "<p>Entre na sua conta para ver seus favoritos.</p>";
+    listaSantos.innerHTML = "<p>Entre na sua conta para ver seus favoritos.</p>";
+    listaOracoes.innerHTML = "<p>Entre na sua conta para ver seus favoritos.</p>";
     return;
   }
 
   const favoritosRef = collection(db, "users", user.uid, "favoritos");
 
   pararDeOuvirFavoritos = onSnapshot(favoritosRef, (snapshot) => {
-    const santos = snapshot.docs
-      .filter(doc => doc.data().tipo === "santo");
-      window.santosFavoritosNomes = santos.map(
-  documento => documento.data().nome
-);
 
-const botaoFavoritar = document.getElementById("favoritarSanto");
+    // SEPARAR SANTOS E ORAÇÕES
+    const santos = snapshot.docs.filter(
+      documento => documento.data().tipo === "santo"
+    );
 
-if (botaoFavoritar && window.santoAtual) {
-  const jaFavoritado = window.santosFavoritosNomes.includes(
-    window.santoAtual.nome
-  );
+    const oracoes = snapshot.docs.filter(
+      documento => documento.data().tipo === "oracao"
+    );
 
-  botaoFavoritar.textContent = jaFavoritado
-    ? "♥ Favoritado"
-    : "♡ Favoritar";
-}
+    // ATUALIZAR BOTÃO DO SANTO DO DIA
+    window.santosFavoritosNomes = santos.map(
+      documento => documento.data().nome
+    );
 
-    if (santos.length === 0) {
-      lista.innerHTML = "<p>Você ainda não adicionou nenhum santo.</p>";
-      return;
+    const botaoFavoritar = document.getElementById("favoritarSanto");
+
+    if (botaoFavoritar && window.santoAtual) {
+      botaoFavoritar.textContent =
+        window.santosFavoritosNomes.includes(window.santoAtual.nome)
+          ? "♥ Favoritado"
+          : "♡ Favoritar";
     }
 
-    lista.innerHTML = "";
+    // MOSTRAR SANTOS
+    listaSantos.innerHTML = "";
 
-    santos.forEach((documento) => {
+    if (santos.length === 0) {
+      listaSantos.innerHTML = "<p>Você ainda não adicionou nenhum santo.</p>";
+    }
+
+    santos.forEach(documento => {
       const santo = documento.data();
 
+      const item = document.createElement("div");
+      item.className = "favorite-prayer-item";
+
+      const imagem = document.createElement("img");
+      imagem.src = santo.imagem || "";
+      imagem.alt = "Imagem de " + santo.nome;
+
+      const nome = document.createElement("h3");
+      nome.textContent = santo.nome;
+
       const botaoExcluir = document.createElement("button");
-botaoExcluir.textContent = "🗑";
-botaoExcluir.title = "Remover dos favoritos";
-botaoExcluir.className = "favorite-delete-button";
+      botaoExcluir.textContent = "🗑";
+      botaoExcluir.title = "Remover dos favoritos";
+      botaoExcluir.className = "favorite-delete-button";
 
-botaoExcluir.addEventListener("click", async () => {
-  const confirmar = confirm(`Deseja remover ${santo.nome} dos favoritos?`);
+      botaoExcluir.addEventListener("click", async () => {
+        if (!confirm(`Deseja remover ${santo.nome} dos favoritos?`)) return;
 
-  if (!confirmar) return;
+        await deleteDoc(
+          doc(db, "users", user.uid, "favoritos", documento.id)
+        );
+      });
 
-  try {
-    await deleteDoc(
-      doc(db, "users", user.uid, "favoritos", documento.id)
-    );
-  } catch (error) {
-    console.error(error);
-    alert("Não foi possível excluir o favorito.");
-  }
-});
+      item.appendChild(imagem);
+      item.appendChild(nome);
+      item.appendChild(botaoExcluir);
 
-     const item = document.createElement("div");
-item.className = "favorite-saint-item";
-
-const imagem = document.createElement("img");
-imagem.src = santo.imagem || "";
-imagem.alt = "Imagem de " + santo.nome;
-
-const nome = document.createElement("h3");
-nome.textContent = santo.nome;
-
-     item.appendChild(imagem);
-item.appendChild(nome);
-item.appendChild(botaoExcluir);
-lista.appendChild(item);
+      listaSantos.appendChild(item);
     });
+
+    // ATUALIZAR BOTÕES DAS ORAÇÕES
+    document.querySelectorAll(".prayer-favorite-button").forEach(botao => {
+      const jaFavoritada = oracoes.some(
+        documento => documento.data().nome === botao.dataset.prayer
+      );
+
+      botao.textContent = jaFavoritada
+        ? "♥ Favoritado"
+        : "♡ Favoritar";
+    });
+
+    // MOSTRAR ORAÇÕES
+    listaOracoes.innerHTML = "";
+
+    if (oracoes.length === 0) {
+      listaOracoes.innerHTML = "<p>Você ainda não adicionou nenhuma oração.</p>";
+    }
+
+    oracoes.forEach(documento => {
+      const oracao = documento.data();
+
+      const item = document.createElement("div");
+      item.className = "favorite-saint-item";
+
+      const conteudo = document.createElement("div");
+      conteudo.className = "favorite-prayer-content";
+
+      const nome = document.createElement("h3");
+      nome.textContent = oracao.nome;
+
+      const texto = document.createElement("p");
+      texto.textContent = oracao.texto || "";
+
+      const botaoExcluir = document.createElement("button");
+      botaoExcluir.textContent = "🗑";
+      botaoExcluir.title = "Remover dos favoritos";
+      botaoExcluir.className = "favorite-delete-button";
+
+      botaoExcluir.addEventListener("click", async () => {
+        if (!confirm(`Deseja remover ${oracao.nome} dos favoritos?`)) return;
+
+        await deleteDoc(
+          doc(db, "users", user.uid, "favoritos", documento.id)
+        );
+      });
+
+      conteudo.appendChild(nome);
+      conteudo.appendChild(texto);
+
+      item.appendChild(conteudo);
+      item.appendChild(botaoExcluir);
+
+      listaOracoes.appendChild(item);
+    });
+
   });
 }
-
 
 </script>
 </body>
