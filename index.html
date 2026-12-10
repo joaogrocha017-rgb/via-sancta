@@ -1177,6 +1177,55 @@ footer {
   opacity: 0.9;
 }
 
+/* PESQUISA DO CALENDÁRIO DE SANTOS */
+#historico-santos .santo-card {
+  border: 1px solid rgba(196, 154, 101, 0.2);
+  border-radius: 16px;
+  padding: 22px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+#historico-santos input[type="date"] {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 14px 0;
+  padding: 14px;
+  border: 1px solid rgba(196, 154, 101, 0.35);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+#historico-santos input[type="date"]:focus {
+  border-color: #c49a65;
+  box-shadow: 0 0 0 3px rgba(196, 154, 101, 0.12);
+}
+
+#buscarHistorico {
+  width: 100%;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #9b754b, #c49a65);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+#buscarHistorico:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+#historicoResultado {
+  margin-top: 18px;
+}
+
 </style>
 </head>
 
@@ -1495,9 +1544,13 @@ footer {
   </div>
 
   <div id="historicoResultado" class="santo-card" hidden>
-    <h3 id="historicoNome"></h3>
-    <p id="historicoMensagem"></p>
-  </div>
+  <h3 id="historicoNome"></h3>
+  <img id="historicoImagem" style="display: none; width: 150px; height: 150px; object-fit: cover; border-radius: 14px; margin: 15px 0;">
+  <p id="historicoMensagem"></p>
+  <button id="favoritarHistorico" class="favorite-button">
+    ♡ Favoritar
+  </button>
+</div>
 
 </section>
 
@@ -2731,7 +2784,43 @@ async function consultarHistoricoSantos() {
       celebracao?.title?.pt ||
       "Celebração não encontrada";
 
-    nome.textContent = titulo;
+  nome.textContent = titulo;
+
+window.historicoAtual = {
+  nome: titulo,
+  imagem: ""
+};
+
+const imagemHistorico = document.getElementById("historicoImagem");
+
+imagemHistorico.style.display = "none";
+imagemHistorico.src = "";
+
+try {
+  const buscaImagem = await fetch(
+    `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(titulo)}&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url&iiurlwidth=300&format=json&origin=*`
+  );
+
+  const dadosImagem = await buscaImagem.json();
+  const arquivos = Object.values(dadosImagem.query?.pages || {});
+
+  const arquivo = arquivos.find(
+    item => item.imageinfo?.[0]?.thumburl
+  );
+
+  if (arquivo) {
+    const urlImagem = arquivo.imageinfo[0].thumburl;
+
+    imagemHistorico.src = urlImagem;
+    imagemHistorico.alt = "Imagem de " + titulo;
+    imagemHistorico.style.display = "block";
+
+    window.historicoAtual.imagem = urlImagem;
+  }
+
+} catch (erroImagem) {
+  console.warn("Não foi possível buscar a imagem:", erroImagem);
+}
     mensagem.textContent =
       `Celebração litúrgica de ${dia}/${mes}/${ano}.`;
 
@@ -2741,12 +2830,10 @@ async function consultarHistoricoSantos() {
       "Verifique a data ou tente consultar outro dia.";
   }
 }
-
 document.getElementById("buscarHistorico").addEventListener(
   "click",
   consultarHistoricoSantos
 );
-
 // SISTEMA DE CATEGORIAS DE ORAÇÕES
 const botoesOracao = document.querySelectorAll(".prayer-category");
 const gruposOracao = document.querySelectorAll(".prayer-group");
@@ -3079,6 +3166,53 @@ botaoFavoritar.textContent = "♥ Favoritado";
   }
 });
 
+// FAVORITAR SANTO DO CALENDÁRIO
+const botaoFavoritarHistorico = document.getElementById("favoritarHistorico");
+
+botaoFavoritarHistorico.addEventListener("click", async () => {
+  const user = auth.currentUser;
+
+  if (!user) {
+    alert("Entre na sua conta para favoritar santos.");
+    return;
+  }
+
+  if (!window.historicoAtual) {
+    alert("Consulte uma data primeiro.");
+    return;
+  }
+
+  try {
+    const favoritosRef = collection(db, "users", user.uid, "favoritos");
+    const favoritosExistentes = await getDocs(favoritosRef);
+
+    const jaExiste = favoritosExistentes.docs.some(documento =>
+      documento.data().tipo === "santo" &&
+      documento.data().nome === window.historicoAtual.nome
+    );
+
+    if (jaExiste) {
+      botaoFavoritarHistorico.textContent = "♥ Favoritado";
+      alert("Esse santo já está nos seus favoritos!");
+      return;
+    }
+
+    await addDoc(favoritosRef, {
+      nome: window.historicoAtual.nome,
+      imagem: window.historicoAtual.imagem,
+      tipo: "santo",
+      criadoEm: new Date()
+    });
+
+    botaoFavoritarHistorico.textContent = "♥ Favoritado";
+    alert("Adicionado aos seus favoritos!");
+
+  } catch (error) {
+    console.error(error);
+    alert("Não foi possível favoritar.");
+  }
+});
+
 // FAVORITAR ORAÇÕES
 document.querySelectorAll(".prayer-favorite-button").forEach(botao => {
   botao.addEventListener("click", async () => {
@@ -3207,6 +3341,16 @@ function carregarFavoritos(user) {
 
       listaSantos.appendChild(item);
     });
+
+// ATUALIZAR BOTÃO DO CALENDÁRIO DE SANTOS
+const botaoHistorico = document.getElementById("favoritarHistorico");
+
+if (botaoHistorico && window.historicoAtual) {
+  botaoHistorico.textContent =
+    window.santosFavoritosNomes.includes(window.historicoAtual.nome)
+      ? "♥ Favoritado"
+      : "♡ Favoritar";
+}
 
     // ATUALIZAR BOTÕES DAS ORAÇÕES
     document.querySelectorAll(".prayer-favorite-button").forEach(botao => {
