@@ -2610,6 +2610,7 @@ onAuthStateChanged(auth, (user) => {
   
 // LOGIN COM E-MAIL E SENHA
 const submitLogin = document.getElementById("submitLogin");
+console.log("Botão de login encontrado:", submitLogin);
 
 submitLogin.addEventListener("click", async () => {
   const email = document.getElementById("loginEmail").value.trim();
