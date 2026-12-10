@@ -1090,6 +1090,7 @@ footer {
       <button data-page="santo">✧ Santo do dia</button>
       <button data-page="historico-santos">✧ Calendário de Santos</button>
       <button data-page="oracoes">♡ Orações</button>
+      <button data-page="favoritos">♡ Meus Favoritos</button>
       <button data-page="calendario">▦ Calendário</button>
       <button data-page="config">⚙ Configurações</button>
     </nav>
@@ -1457,6 +1458,27 @@ footer {
       <p class="info-line">Ainda não há eventos conectados nesta versão.</p>
     </div>
   </section>
+
+<!-- MEUS FAVORITOS -->
+<section class="page" id="favoritos">
+  <div class="eyebrow">SUA CAMINHADA DE FÉ</div>
+  <h1>Meus Favoritos</h1>
+  <p class="subtitle">Seus santos e orações favoritos em um só lugar.</p>
+
+  <div class="card">
+    <h2>Santos favoritos</h2>
+    <div id="listaSantosFavoritos">
+      <p>Você ainda não adicionou nenhum santo.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 15px;">
+    <h2>Orações favoritas</h2>
+    <div id="listaOracoesFavoritas">
+      <p>Você ainda não adicionou nenhuma oração.</p>
+    </div>
+  </div>
+</section>
 
   <!-- CONFIGURAÇÕES -->
   <section class="page" id="config">
@@ -2547,6 +2569,14 @@ accountModal.addEventListener("click", (event) => {
     signOut,
     signInWithEmailAndPassword
   } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  where
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyD8_ZXCDVefZyq2uoRmZjL4dbgMqo0LwSI",
@@ -2559,6 +2589,7 @@ accountModal.addEventListener("click", (event) => {
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
+  const db = getFirestore(app);
 
   // SAIR DA CONTA
 const logoutButton = document.getElementById("logoutButton");
