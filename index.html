@@ -1066,6 +1066,66 @@ footer {
   color: var(--muted);
 }
 
+.favorite-saint-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.favorite-saint-item img {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.favorite-saint-item h3 {
+  flex: 1;
+  margin: 0;
+}
+
+.favorite-delete-button {
+  border: none;
+  background: transparent;
+  color: #c46b6b;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.favorite-delete-button:hover {
+  background: rgba(196, 107, 107, 0.15);
+}
+
+.favorite-button {
+  background: linear-gradient(135deg, #9b754b, #c49a65);
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.favorite-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.favorite-button:active {
+  transform: scale(0.97);
+}
+
 </style>
 </head>
 
@@ -1471,8 +1531,8 @@ footer {
   <div class="card">
     <h2>Santos favoritos</h2>
     <div id="listaSantosFavoritos">
-      <p>Você ainda não adicionou nenhum santo.</p>
-    </div>
+   <p id="carregandoFavoritos">Carregando favoritos...</p>
+</div>
   </div>
 
   <div class="card" style="margin-top: 15px;">
@@ -2301,10 +2361,19 @@ async function carregarSantoDoDia() {
       });
 
     document.getElementById("nomeSanto").textContent = nome;
-    santoAtual = {
+    window.santoAtual = {
   nome: nome,
   imagem: ""
 };
+const botaoFavoritar = document.getElementById("favoritarSanto");
+
+if (botaoFavoritar) {
+  const favoritos = window.santosFavoritosNomes || [];
+
+  botaoFavoritar.textContent = favoritos.includes(nome)
+    ? "♥ Favoritado"
+    : "♡ Favoritar";
+}
 
     // Reflexão e oração sugeridas pelo Via Sancta
     document.getElementById("reflexaoSanto").textContent =
@@ -2398,6 +2467,7 @@ async function carregarSantoDoDia() {
 
       if (arquivo) {
         imagem.src = arquivo.imageinfo[0].thumburl;
+        window.santoAtual.imagem = imagem.src;
         imagem.alt = "Imagem de " + nomeBusca;
         imagem.style.display = "block";
       }
@@ -2562,6 +2632,7 @@ accountModal.addEventListener("click", (event) => {
     accountModal.style.display = "none";
   }
 });
+window.santoAtual = null;
 </script>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
@@ -2581,8 +2652,11 @@ import {
   collection,
   addDoc,
   getDocs,
+  onSnapshot,
   query,
-  where
+  where,
+  deleteDoc,
+  doc
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -2597,7 +2671,7 @@ import {
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
-  let santoAtual = null;
+  let pararDeOuvirFavoritos = null;
 
   // SAIR DA CONTA
 const logoutButton = document.getElementById("logoutButton");
@@ -2645,6 +2719,8 @@ onAuthStateChanged(auth, (user) => {
     guestView.style.display = "block";
     loggedView.style.display = "none";
   }
+
+  carregarFavoritos(user);
 });
   
 // LOGIN COM E-MAIL E SENHA
@@ -2761,7 +2837,7 @@ botaoFavoritar.addEventListener("click", async () => {
     return;
   }
 
-  if (!santoAtual) {
+  if (!window.santoAtual) {
     alert("Nenhum santo está carregado.");
     return;
   }
@@ -2770,8 +2846,8 @@ botaoFavoritar.addEventListener("click", async () => {
     await addDoc(
       collection(db, "users", user.uid, "favoritos"),
       {
-        nome: santoAtual.nome,
-        imagem: santoAtual.imagem,
+        nome: window.santoAtual.nome,
+        imagem: window.santoAtual.imagem,
         tipo: "santo",
         criadoEm: new Date()
       }
@@ -2784,6 +2860,90 @@ botaoFavoritar.addEventListener("click", async () => {
     alert("Não foi possível favoritar. Tente novamente.");
   }
 });
+
+// MOSTRAR SANTOS FAVORITOS
+function carregarFavoritos(user) {
+  const lista = document.getElementById("listaSantosFavoritos");
+
+  if (pararDeOuvirFavoritos) {
+    pararDeOuvirFavoritos();
+    pararDeOuvirFavoritos = null;
+  }
+
+  if (!user) {
+    lista.innerHTML = "<p>Entre na sua conta para ver seus favoritos.</p>";
+    return;
+  }
+
+  const favoritosRef = collection(db, "users", user.uid, "favoritos");
+
+  pararDeOuvirFavoritos = onSnapshot(favoritosRef, (snapshot) => {
+    const santos = snapshot.docs
+      .filter(doc => doc.data().tipo === "santo");
+      window.santosFavoritosNomes = santos.map(
+  documento => documento.data().nome
+);
+
+const botaoFavoritar = document.getElementById("favoritarSanto");
+
+if (botaoFavoritar && window.santoAtual) {
+  const jaFavoritado = window.santosFavoritosNomes.includes(
+    window.santoAtual.nome
+  );
+
+  botaoFavoritar.textContent = jaFavoritado
+    ? "♥ Favoritado"
+    : "♡ Favoritar";
+}
+
+    if (santos.length === 0) {
+      lista.innerHTML = "<p>Você ainda não adicionou nenhum santo.</p>";
+      return;
+    }
+
+    lista.innerHTML = "";
+
+    santos.forEach((documento) => {
+      const santo = documento.data();
+
+      const botaoExcluir = document.createElement("button");
+botaoExcluir.textContent = "🗑";
+botaoExcluir.title = "Remover dos favoritos";
+botaoExcluir.className = "favorite-delete-button";
+
+botaoExcluir.addEventListener("click", async () => {
+  const confirmar = confirm(`Deseja remover ${santo.nome} dos favoritos?`);
+
+  if (!confirmar) return;
+
+  try {
+    await deleteDoc(
+      doc(db, "users", user.uid, "favoritos", documento.id)
+    );
+  } catch (error) {
+    console.error(error);
+    alert("Não foi possível excluir o favorito.");
+  }
+});
+
+     const item = document.createElement("div");
+item.className = "favorite-saint-item";
+
+const imagem = document.createElement("img");
+imagem.src = santo.imagem || "";
+imagem.alt = "Imagem de " + santo.nome;
+
+const nome = document.createElement("h3");
+nome.textContent = santo.nome;
+
+     item.appendChild(imagem);
+item.appendChild(nome);
+item.appendChild(botaoExcluir);
+lista.appendChild(item);
+    });
+  });
+}
+
 
 </script>
 </body>
