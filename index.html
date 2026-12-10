@@ -1199,6 +1199,14 @@ footer {
   border: 1px solid rgba(196, 154, 101, 0.2);
 }
 
+.favorite-prayer-item img {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
 .favorite-prayer-content {
   flex: 1;
   min-width: 0;
@@ -1671,7 +1679,7 @@ footer {
   <div class="conquista-card bloqueada" id="conquista-conhecedor-santos">
     <div class="conquista-medalha">✧</div>
     <h3>Conhecedor dos Santos</h3>
-    <p>Consulte 5 santos.</p>
+    <p>Favorite 5 santos diferentes do Santo do Dia.</p>
     <small>Bloqueada</small>
   </div>
 
@@ -2886,6 +2894,8 @@ aplicarTema(temaSalvo);
       meditacao.textContent = "";
       avancar.textContent = "Recomeçar";
       localStorage.removeItem(chave);
+
+      window.dispatchEvent(new Event("viaSanctaTercoConcluido"));
     }
 
     if (indice === passos.length - 1 &&
@@ -3546,6 +3556,7 @@ if (user.photoURL) {
 
   carregarFavoritos(user);
   carregarOracoesConcluidas(user);
+  atualizarConquistasOracoes(user);
 });
   
 // LOGIN COM E-MAIL E SENHA
@@ -3845,6 +3856,8 @@ document.querySelectorAll(".prayer-box").forEach(caixa => {
         localStorage.setItem(chaveOracoes, JSON.stringify(nomes));
       }
 
+            await atualizarConquistasOracoes(user);
+
     } catch (error) {
       console.error(error);
       alert("Não foi possível atualizar sua oração.");
@@ -3852,6 +3865,154 @@ document.querySelectorAll(".prayer-box").forEach(caixa => {
   });
 
   caixa.appendChild(botaoRezar);
+});
+
+// ATUALIZAR CONQUISTAS DE ORAÇÕES
+async function atualizarConquistasOracoes(user) {
+  try {
+    let totalOracoes = 0;
+    let totalSantosFavoritos = 0;
+
+if (user) {
+  const ref = collection(
+    db,
+    "users",
+    user.uid,
+    "oracoesConcluidas"
+  );
+
+  const resultado = await getDocs(ref);
+  totalOracoes = resultado.size;
+
+} else {
+  const nomes = JSON.parse(
+    localStorage.getItem(chaveOracoes) || "[]"
+  );
+
+  totalOracoes = nomes.length;
+}
+
+// CONTAR SANTOS FAVORITOS
+if (user) {
+  const favoritosRef = collection(
+    db,
+    "users",
+    user.uid,
+    "favoritos"
+  );
+
+  const favoritosResultado = await getDocs(favoritosRef);
+
+  const santosFavoritos = favoritosResultado.docs.filter(documento =>
+    documento.data().tipo === "santo"
+  );
+
+  totalSantosFavoritos = santosFavoritos.length;
+}
+
+    const primeira = document.getElementById(
+      "conquista-primeiros-passos"
+    );
+
+    const tresOracoes = document.getElementById(
+      "conquista-coracao-devoto"
+    );
+
+    const conhecedorSantos = document.getElementById(
+      "conquista-conhecedor-santos"
+    );
+
+const amigoRosario = document.getElementById(
+  "conquista-amigo-rosario"
+);
+
+let rosarioConcluido = false;
+
+if (user) {
+  const refConquistas = collection(
+    db,
+    "users",
+    user.uid,
+    "conquistas"
+  );
+
+  const resultadoConquistas = await getDocs(refConquistas);
+
+  rosarioConcluido = resultadoConquistas.docs.some(documento =>
+    documento.data().id === "amigo-rosario"
+  );
+} else {
+  rosarioConcluido =
+    localStorage.getItem("viaSanctaConquistaAmigoRosario") === "sim";
+}
+
+    if (primeira) {
+      primeira.classList.toggle("concluida", totalOracoes >= 1);
+      primeira.querySelector("small").textContent =
+        totalOracoes >= 1 ? "Desbloqueada" : "Bloqueada";
+    }
+
+    if (amigoRosario) {
+  amigoRosario.classList.toggle("concluida", rosarioConcluido);
+
+  amigoRosario.querySelector("small").textContent =
+    rosarioConcluido ? "Desbloqueada" : "Bloqueada";
+}
+
+if (conhecedorSantos) {
+  conhecedorSantos.classList.toggle(
+    "concluida",
+    totalSantosFavoritos >= 5
+  );
+
+  conhecedorSantos.querySelector("small").textContent =
+    totalSantosFavoritos >= 5 ? "Desbloqueada" : "Bloqueada";
+}
+
+    if (tresOracoes) {
+      tresOracoes.classList.toggle("concluida", totalOracoes >= 3);
+      tresOracoes.querySelector("small").textContent =
+        totalOracoes >= 3 ? "Desbloqueada" : "Bloqueada";
+    }
+const totalConquistas =
+  (totalOracoes >= 1 ? 1 : 0) +
+  (totalOracoes >= 3 ? 1 : 0) +
+  (rosarioConcluido ? 1 : 0) +
+  (totalSantosFavoritos >= 5 ? 1 : 0);
+
+document.getElementById("conquistasProgresso").textContent =
+  `${totalConquistas} de 6 conquistas desbloqueadas`;
+
+  } catch (error) {
+    console.error("Erro ao atualizar conquistas:", error);
+  }
+}
+
+// ESCUTAR CONCLUSÃO DO TERÇO
+window.addEventListener("viaSanctaTercoConcluido", async () => {
+  const user = auth.currentUser;
+
+  if (user) {
+    const ref = collection(db, "users", user.uid, "conquistas");
+
+    const resultado = await getDocs(ref);
+
+    const jaExiste = resultado.docs.some(documento =>
+      documento.data().id === "amigo-rosario"
+    );
+
+    if (!jaExiste) {
+      await addDoc(ref, {
+        id: "amigo-rosario",
+        nome: "Amigo do Rosário",
+        desbloqueadaEm: new Date()
+      });
+    }
+  } else {
+    localStorage.setItem("viaSanctaConquistaAmigoRosario", "sim");
+  }
+
+  await atualizarConquistasOracoes(user);
 });
 
 // FAVORITAR ORAÇÕES
@@ -3928,6 +4089,9 @@ function carregarFavoritos(user) {
     const oracoes = snapshot.docs.filter(
       documento => documento.data().tipo === "oracao"
     );
+
+    // ATUALIZAR CONQUISTAS DE SANTOS FAVORITOS
+atualizarConquistasOracoes(user);
 
     // ATUALIZAR BOTÃO DO SANTO DO DIA
     window.santosFavoritosNomes = santos.map(
