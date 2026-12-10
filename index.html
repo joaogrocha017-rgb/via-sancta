@@ -1437,6 +1437,86 @@ footer {
   display: block;
 }
 
+/* CONQUISTAS */
+.conquista-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 15px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.conquista-medalha {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+  font-size: 30px;
+  background: #30323a;
+  color: #888;
+  border: 3px solid #555;
+}
+
+.conquista-card h3 {
+  color: var(--text);
+  margin: 8px 0;
+}
+
+.conquista-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.conquista-card small {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* CONQUISTA DESBLOQUEADA */
+.conquista-card.concluida .conquista-medalha {
+  background: linear-gradient(135deg, #d6bd87, #b9a3e8);
+  color: #292333;
+  border-color: #d6bd87;
+  box-shadow: 0 0 18px rgba(185, 163, 232, 0.3);
+}
+
+.conquista-card.concluida small {
+  color: var(--gold);
+}
+
+/* BOTÃO DE ORAÇÃO CONCLUÍDA */
+.prayer-complete-button {
+  display: block;
+  margin-top: 12px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel2);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.prayer-complete-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ORAÇÃO JÁ REZADA */
+.prayer-complete-button.completed {
+  background: rgba(185, 163, 232, 0.15);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 </style>
 </head>
 
@@ -1463,6 +1543,7 @@ footer {
       <button data-page="oracoes">♡ Orações</button>
       <button data-page="confissao">✝ Preparação para Confissão</button>
       <button data-page="favoritos">♡ Meus Favoritos</button>
+      <button data-page="conquistas">✦ Conquistas</button>
       <button data-page="calendario">▦ Calendário</button>
       <button data-page="config">⚙ Configurações</button>
     </nav>
@@ -1550,6 +1631,66 @@ footer {
       </button>
     </div>
   </section>
+
+<!-- CONQUISTAS -->
+<section class="page" id="conquistas">
+  <div class="terco-header">
+    <span class="eyebrow">SUA JORNADA DE FÉ</span>
+    <h1>Minhas Conquistas</h1>
+    <p>Cada pequeno passo é parte da sua caminhada com Deus.</p>
+  </div>
+
+  <div class="card">
+    <h2>Seu progresso</h2>
+    <p id="conquistasProgresso">0 de 6 conquistas desbloqueadas</p>
+  </div>
+
+  <div class="quick-grid" id="listaConquistas">
+
+  <div class="conquista-card bloqueada" id="conquista-primeiros-passos">
+    <div class="conquista-medalha">✦</div>
+    <h3>Primeiros passos</h3>
+    <p>Faça sua primeira oração.</p>
+    <small>Bloqueada</small>
+  </div>
+
+  <div class="conquista-card bloqueada" id="conquista-coracao-devoto">
+    <div class="conquista-medalha">♡</div>
+    <h3>Coração devoto</h3>
+    <p>Complete 3 orações.</p>
+    <small>Bloqueada</small>
+  </div>
+
+  <div class="conquista-card bloqueada" id="conquista-amigo-rosario">
+    <div class="conquista-medalha">◉</div>
+    <h3>Amigo do Rosário</h3>
+    <p>Complete seu primeiro terço.</p>
+    <small>Bloqueada</small>
+  </div>
+
+  <div class="conquista-card bloqueada" id="conquista-conhecedor-santos">
+    <div class="conquista-medalha">✧</div>
+    <h3>Conhecedor dos Santos</h3>
+    <p>Consulte 5 santos.</p>
+    <small>Bloqueada</small>
+  </div>
+
+  <div class="conquista-card bloqueada" id="conquista-fiel-perseverante">
+    <div class="conquista-medalha">★</div>
+    <h3>Fiel perseverante</h3>
+    <p>Acesse o aplicativo em 7 dias diferentes.</p>
+    <small>Bloqueada</small>
+  </div>
+
+  <div class="conquista-card bloqueada" id="conquista-explorador">
+    <div class="conquista-medalha">✝</div>
+    <h3>Explorador do Via Sancta</h3>
+    <p>Utilize 3 funcionalidades diferentes.</p>
+    <small>Bloqueada</small>
+  </div>
+
+</div>
+</section>
 
   <!-- TERÇO -->
  
@@ -3404,6 +3545,7 @@ if (user.photoURL) {
   }
 
   carregarFavoritos(user);
+  carregarOracoesConcluidas(user);
 });
   
 // LOGIN COM E-MAIL E SENHA
@@ -3611,6 +3753,105 @@ botaoFavoritarHistorico.addEventListener("click", async () => {
     console.error(error);
     alert("Não foi possível favoritar.");
   }
+});
+
+// ORAÇÕES REZADAS
+const chaveOracoes = "viaSancta_oracoesConcluidas";
+
+// ATUALIZAR APARÊNCIA DO BOTÃO
+function atualizarBotaoOracao(caixa, concluida) {
+  const botao = caixa.querySelector(".prayer-complete-button");
+
+  botao.classList.toggle("completed", concluida);
+  botao.textContent = concluida
+    ? "✓ Oração rezada"
+    : "✓ Marcar como rezada";
+}
+
+// CARREGAR ORAÇÕES SALVAS
+async function carregarOracoesConcluidas(user) {
+  try {
+    let nomesConcluidos = [];
+
+    if (user) {
+      const ref = collection(db, "users", user.uid, "oracoesConcluidas");
+      const resultado = await getDocs(ref);
+
+      nomesConcluidos = resultado.docs.map(documento =>
+        documento.data().nome
+      );
+    } else {
+      nomesConcluidos = JSON.parse(
+        localStorage.getItem(chaveOracoes) || "[]"
+      );
+    }
+
+    document.querySelectorAll(".prayer-box").forEach(caixa => {
+      const nome = caixa.querySelector("strong")?.textContent.trim();
+
+      atualizarBotaoOracao(caixa, nomesConcluidos.includes(nome));
+    });
+
+  } catch (error) {
+    console.error("Erro ao carregar orações:", error);
+  }
+}
+
+// CRIAR BOTÕES E SALVAR MARCAÇÕES
+document.querySelectorAll(".prayer-box").forEach(caixa => {
+  const botaoRezar = document.createElement("button");
+
+  botaoRezar.className = "prayer-complete-button";
+  botaoRezar.textContent = "✓ Marcar como rezada";
+
+  botaoRezar.addEventListener("click", async () => {
+    const nome = caixa.querySelector("strong")?.textContent.trim();
+    const user = auth.currentUser;
+
+    try {
+      if (user) {
+        const ref = collection(db, "users", user.uid, "oracoesConcluidas");
+        const resultado = await getDocs(ref);
+
+        const existente = resultado.docs.find(documento =>
+          documento.data().nome === nome
+        );
+
+        if (existente) {
+          await deleteDoc(existente.ref);
+          atualizarBotaoOracao(caixa, false);
+        } else {
+          await addDoc(ref, {
+            nome: nome,
+            concluidaEm: new Date()
+          });
+
+          atualizarBotaoOracao(caixa, true);
+        }
+
+      } else {
+        let nomes = JSON.parse(
+          localStorage.getItem(chaveOracoes) || "[]"
+        );
+
+        if (nomes.includes(nome)) {
+          nomes = nomes.filter(item => item !== nome);
+          atualizarBotaoOracao(caixa, false);
+        } else {
+          nomes.push(nome);
+          atualizarBotaoOracao(caixa, true);
+        }
+
+        localStorage.setItem(chaveOracoes, JSON.stringify(nomes));
+      }
+
+    } catch (error) {
+      console.error(error);
+      alert("Não foi possível atualizar sua oração.");
+    }
+  });
+
+  caixa.appendChild(botaoRezar);
 });
 
 // FAVORITAR ORAÇÕES
