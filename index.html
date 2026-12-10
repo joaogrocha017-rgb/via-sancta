@@ -1564,20 +1564,35 @@ footer {
 
     <div class="account-logo">✦</div>
 
-    <h2>Bem-vindo ao Via Sancta</h2>
-    <p>Entre na sua conta ou crie uma para guardar seus momentos de fé.</p>
+    <!-- VISÃO DE QUEM NÃO ESTÁ LOGADO -->
+    <div id="guestAccountView">
+      <h2>Bem-vindo ao Via Sancta</h2>
+      <p>Entre na sua conta ou crie uma para guardar seus momentos de fé.</p>
 
-    <button class="account-option" id="loginButton">
-      Entrar na conta
-    </button>
+      <button class="account-option" id="loginButton">
+        Entrar na conta
+      </button>
 
-    <button class="account-option secondary" id="registerButton">
-      Criar conta
-    </button>
+      <button class="account-option secondary" id="registerButton">
+        Criar conta
+      </button>
 
-    <button class="guest-option" id="guestButton">
-      Continuar sem conta
-    </button>
+      <button class="guest-option" id="guestButton">
+        Continuar sem conta
+      </button>
+    </div>
+
+    <!-- VISÃO DE QUEM ESTÁ LOGADO -->
+    <div id="loggedAccountView" style="display: none;">
+      <h2>Minha conta</h2>
+      <p id="accountUserName"></p>
+      <p id="accountUserEmail"></p>
+
+      <button class="account-option secondary" id="logoutButton">
+        Sair da conta
+      </button>
+    </div>
+
   </div>
 </div>
 <!-- TELA DE LOGIN -->
@@ -2528,7 +2543,8 @@ accountModal.addEventListener("click", (event) => {
     updateProfile,
     GoogleAuthProvider,
     signInWithPopup,
-    onAuthStateChanged
+    onAuthStateChanged,
+    signOut
   } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
   const firebaseConfig = {
@@ -2543,9 +2559,26 @@ accountModal.addEventListener("click", (event) => {
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
 
-  // RECONHECER USUÁRIO LOGADO
+  // SAIR DA CONTA
+const logoutButton = document.getElementById("logoutButton");
+
+logoutButton.addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+    document.getElementById("accountModal").style.display = "none";
+    alert("Você saiu da sua conta.");
+  } catch (error) {
+    console.error(error);
+    alert("Não foi possível sair da conta. Tente novamente.");
+  }
+});
+
+ // RECONHECER USUÁRIO E ATUALIZAR MINHA CONTA
 onAuthStateChanged(auth, (user) => {
   const profileButton = document.getElementById("profileButton");
+
+  const guestView = document.getElementById("guestAccountView");
+  const loggedView = document.getElementById("loggedAccountView");
 
   if (user) {
     profileButton.textContent = user.displayName
@@ -2553,9 +2586,22 @@ onAuthStateChanged(auth, (user) => {
       : "✦";
 
     profileButton.title = user.displayName || user.email;
+
+    guestView.style.display = "none";
+    loggedView.style.display = "block";
+
+    document.getElementById("accountUserName").textContent =
+      user.displayName || "Usuário do Via Sancta";
+
+    document.getElementById("accountUserEmail").textContent =
+      user.email || "";
+
   } else {
     profileButton.textContent = "✦";
     profileButton.title = "Minha conta";
+
+    guestView.style.display = "block";
+    loggedView.style.display = "none";
   }
 });
   
